@@ -326,7 +326,7 @@
         "React Native",
         "KMP"
       ],
-      "version": 3,
+      "version": 4,
       "assets": [
         "docs/img/mb-layers.svg",
         "docs/img/mb-landscape.svg",
@@ -672,7 +672,7 @@
         "Hook",
         "Subagent"
       ],
-      "version": 1,
+      "version": 2,
       "assets": [
         "docs/img/cf-map.svg",
         "docs/img/cf-files.svg",
@@ -695,11 +695,35 @@
         "심판 게이트",
         "로컬 오케스트라"
       ],
-      "version": 4,
+      "version": 5,
       "assets": [
         "docs/img/or-ladder.svg",
         "docs/img/or-resources.svg",
         "docs/img/or-patterns.svg"
+      ]
+    },
+    {
+      "id": "agent-protocols",
+      "title": "에이전트 프로토콜 지도",
+      "desc": "MCP·A2A·AG-UI·MCP Apps를 '누구와 누구 사이'로 정리하고, 화면을 설계도로 보내는 A2UI 1.0을 메시지 단위까지 해부한다",
+      "file": "docs/agent-protocols.html",
+      "group": "AI · LLM",
+      "icon": "🛰️",
+      "gradient": [
+        "#0D1B2E",
+        "#2563EB"
+      ],
+      "tags": [
+        "A2UI",
+        "MCP",
+        "A2A",
+        "AG-UI"
+      ],
+      "version": 1,
+      "assets": [
+        "docs/img/ap-map.svg",
+        "docs/img/ap-three-ways.svg",
+        "docs/img/ap-catalog.svg"
       ]
     },
     {

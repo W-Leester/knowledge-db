@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-18",
+ "generated": "2026-12-30",
  "note": "scripts/build-graph.py가 생성. nodes는 docs.json 참조, edges는 자동 추출, curated는 손으로 유지.",
  "nodes": [
   {
@@ -227,6 +227,14 @@
    "desc": "지휘자는 싸고 단원이 비싸다 — 패턴 6종, PC 사양의 진짜 의미, 그리고 오류의 복리"
   },
   {
+   "id": "agent-protocols",
+   "title": "에이전트 프로토콜 지도",
+   "group": "AI · LLM",
+   "icon": "🛰️",
+   "file": "docs/agent-protocols.html",
+   "desc": "MCP·A2A·AG-UI·MCP Apps를 '누구와 누구 사이'로 정리하고, 화면을 설계도로 보내는 A2UI 1.0을 메시지 단위까지 해부한다"
+  },
+  {
    "id": "claude-code-internals",
    "title": "Claude Code 내부 해부",
    "group": "AI · LLM",
@@ -301,6 +309,90 @@
  ],
  "edges": [
   {
+   "source": "agent-protocols",
+   "target": "ai-orchestration",
+   "type": "link",
+   "weight": 2
+  },
+  {
+   "source": "agent-protocols",
+   "target": "ai-orchestration",
+   "type": "mention",
+   "weight": 2
+  },
+  {
+   "source": "agent-protocols",
+   "target": "claude-confusables",
+   "type": "link",
+   "weight": 3
+  },
+  {
+   "source": "agent-protocols",
+   "target": "claude-confusables",
+   "type": "mention",
+   "weight": 3
+  },
+  {
+   "source": "agent-protocols",
+   "target": "claude-extensions",
+   "type": "link",
+   "weight": 2
+  },
+  {
+   "source": "agent-protocols",
+   "target": "claude-extensions",
+   "type": "mention",
+   "weight": 2
+  },
+  {
+   "source": "agent-protocols",
+   "target": "functional-safety",
+   "type": "link",
+   "weight": 1
+  },
+  {
+   "source": "agent-protocols",
+   "target": "functional-safety",
+   "type": "mention",
+   "weight": 1
+  },
+  {
+   "source": "agent-protocols",
+   "target": "local-llm-agent",
+   "type": "link",
+   "weight": 2
+  },
+  {
+   "source": "agent-protocols",
+   "target": "local-llm-agent",
+   "type": "mention",
+   "weight": 2
+  },
+  {
+   "source": "agent-protocols",
+   "target": "mobile-stack",
+   "type": "link",
+   "weight": 3
+  },
+  {
+   "source": "agent-protocols",
+   "target": "mobile-stack",
+   "type": "mention",
+   "weight": 3
+  },
+  {
+   "source": "agent-protocols",
+   "target": "network-comm",
+   "type": "link",
+   "weight": 1
+  },
+  {
+   "source": "agent-protocols",
+   "target": "network-comm",
+   "type": "mention",
+   "weight": 1
+  },
+  {
    "source": "ai-dev-process",
    "target": "claude-code-internals",
    "type": "mention",
@@ -351,6 +443,18 @@
   {
    "source": "ai-hw-processors",
    "target": "dev-os-comparison",
+   "type": "mention",
+   "weight": 1
+  },
+  {
+   "source": "ai-orchestration",
+   "target": "agent-protocols",
+   "type": "link",
+   "weight": 1
+  },
+  {
+   "source": "ai-orchestration",
+   "target": "agent-protocols",
    "type": "mention",
    "weight": 1
   },
@@ -629,6 +733,18 @@
    "target": "network-comm",
    "type": "mention",
    "weight": 2
+  },
+  {
+   "source": "claude-confusables",
+   "target": "agent-protocols",
+   "type": "link",
+   "weight": 1
+  },
+  {
+   "source": "claude-confusables",
+   "target": "agent-protocols",
+   "type": "mention",
+   "weight": 1
   },
   {
    "source": "claude-confusables",
@@ -1037,6 +1153,18 @@
    "target": "resident-agents",
    "type": "mention",
    "weight": 2
+  },
+  {
+   "source": "mobile-stack",
+   "target": "agent-protocols",
+   "type": "link",
+   "weight": 1
+  },
+  {
+   "source": "mobile-stack",
+   "target": "agent-protocols",
+   "type": "mention",
+   "weight": 1
   },
   {
    "source": "mobile-stack",

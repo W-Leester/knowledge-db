@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif">
+  <defs><marker id="apm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#003F8A"/></marker></defs>
+  <rect width="900" height="640" fill="#FAF7F2"/>
+  <text x="450" y="34" font-size="20" font-weight="800" fill="#002C5F" text-anchor="middle">에이전트를 둘러싼 네 개의 선 — 프로토콜은 "누구와 누구 사이"로 갈린다</text>
+  <text x="450" y="58" font-size="13" fill="#666666" text-anchor="middle">이름이 비슷해 보여도 맡은 구간이 다르다 — 경쟁이 아니라 분업이다</text>
+
+  <!-- 중심 에이전트 -->
+  <rect x="345" y="250" width="210" height="110" rx="18" fill="#0D1B2E"/>
+  <text x="450" y="292" font-size="17" font-weight="800" fill="#FFF" text-anchor="middle">🤖 에이전트</text>
+  <text x="450" y="316" font-size="11" fill="#AAB9CF" text-anchor="middle">LLM + 하네스</text>
+  <text x="450" y="336" font-size="10.5" fill="#AAB9CF" text-anchor="middle">판단하고, 부르고, 보여준다</text>
+
+  <!-- 위: 도구 (MCP) -->
+  <rect x="330" y="84" width="240" height="96" rx="14" fill="#E6F7F1" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="450" y="112" font-size="14" font-weight="800" fill="#0F766E" text-anchor="middle">🔌 도구·데이터</text>
+  <text x="450" y="134" font-size="10.5" fill="#555555" text-anchor="middle">DB · 메일 · 파일 · 브라우저 · API</text>
+  <text x="450" y="160" font-size="11" font-weight="800" fill="#0F766E" text-anchor="middle">MCP — 에이전트에게 손을 단다</text>
+  <line x1="450" y1="246" x2="450" y2="184" stroke="#0F766E" stroke-width="3" marker-end="url(#apm)" marker-start="url(#apm)"/>
+
+  <!-- 왼쪽: 다른 에이전트 (A2A) -->
+  <rect x="34" y="256" width="250" height="98" rx="14" fill="#F3E8FF" stroke="#6B21A8" stroke-width="2.5"/>
+  <text x="159" y="284" font-size="14" font-weight="800" fill="#6B21A8" text-anchor="middle">🤝 다른 에이전트</text>
+  <text x="159" y="306" font-size="10.5" fill="#555555" text-anchor="middle">다른 회사·다른 프레임워크의 에이전트</text>
+  <text x="159" y="332" font-size="11" font-weight="800" fill="#6B21A8" text-anchor="middle">A2A — 에이전트끼리 일을 맡긴다</text>
+  <line x1="341" y1="305" x2="288" y2="305" stroke="#6B21A8" stroke-width="3" marker-end="url(#apm)" marker-start="url(#apm)"/>
+
+  <!-- 오른쪽 아래: 화면 -->
+  <rect x="600" y="230" width="270" height="150" rx="14" fill="#FEF3E2" stroke="#E8962A" stroke-width="3"/>
+  <text x="735" y="258" font-size="14" font-weight="800" fill="#AF5109" text-anchor="middle">📱 사용자 화면 (프론트엔드)</text>
+  <rect x="618" y="270" width="234" height="44" rx="9" fill="#FFFFFF" stroke="#E8962A" stroke-width="1.5"/>
+  <text x="735" y="289" font-size="11" font-weight="800" fill="#002C5F" text-anchor="middle">AG-UI — 오가는 통로</text>
+  <text x="735" y="305" font-size="9.5" fill="#555555" text-anchor="middle">스트리밍 · 이벤트 · 상태 동기화</text>
+  <rect x="618" y="320" width="234" height="48" rx="9" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.5"/>
+  <text x="735" y="340" font-size="11.5" font-weight="800" fill="#B91C1C" text-anchor="middle">A2UI — 화면의 설계도 ★</text>
+  <text x="735" y="357" font-size="9.5" fill="#555555" text-anchor="middle">"버튼·날짜 선택기를 이렇게"</text>
+  <line x1="559" y1="305" x2="596" y2="305" stroke="#E8962A" stroke-width="3" marker-end="url(#apm)" marker-start="url(#apm)"/>
+
+  <!-- MCP Apps -->
+  <rect x="600" y="84" width="270" height="110" rx="14" fill="#E8EEF7" stroke="#1A5CB5" stroke-width="2"/>
+  <text x="735" y="110" font-size="13" font-weight="800" fill="#002C5F" text-anchor="middle">🖼 MCP Apps</text>
+  <text x="735" y="132" font-size="10" fill="#555555" text-anchor="middle">도구 서버가 완성된 화면(HTML)을</text>
+  <text x="735" y="150" font-size="10" fill="#555555" text-anchor="middle">샌드박스 안에서 직접 띄운다</text>
+  <text x="735" y="176" font-size="10" font-weight="700" fill="#1A5CB5" text-anchor="middle">완성품을 보낸다 ↔ A2UI는 설계도</text>
+  <path d="M 572 132 C 590 132 590 132 598 132" stroke="#1A5CB5" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+  <line x1="735" y1="196" x2="735" y2="226" stroke="#1A5CB5" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#apm)"/>
+
+  <!-- 하단 표 -->
+  <rect x="30" y="404" width="840" height="168" rx="14" fill="#FFFFFF" stroke="#B5AFA5" stroke-width="1.5"/>
+  <text x="52" y="432" font-size="13" font-weight="800" fill="#002C5F">택배로 비유하면</text>
+  <text x="52" y="460" font-size="11" fill="#555555"><tspan font-weight="800" fill="#0F766E">MCP</tspan> — 창고에서 물건을 꺼내오는 손. 에이전트가 할 수 있는 일을 늘린다</text>
+  <text x="52" y="484" font-size="11" fill="#555555"><tspan font-weight="800" fill="#6B21A8">A2A</tspan> — 다른 회사 직원에게 일을 맡기는 협업 양식</text>
+  <text x="52" y="508" font-size="11" fill="#555555"><tspan font-weight="800" fill="#AF5109">AG-UI</tspan> — 고객 집까지 가는 택배 회사. 무엇을 싣든 실어 나른다</text>
+  <text x="52" y="532" font-size="11" fill="#555555"><tspan font-weight="800" fill="#B91C1C">A2UI</tspan> — 상자 안의 조립 설명서. 고객이 자기 집에 있는 부품으로 조립한다</text>
+  <text x="52" y="556" font-size="11" fill="#555555"><tspan font-weight="800" fill="#1A5CB5">MCP Apps</tspan> — 완제품 가구를 통째로 배송. 조립은 필요 없지만 집 인테리어와는 따로 논다</text>
+
+  <rect x="30" y="586" width="840" height="42" rx="10" fill="#0D1B2E"/>
+  <text x="450" y="612" font-size="12" font-weight="800" fill="#FFF" text-anchor="middle">한 에이전트가 이 다섯을 동시에 쓸 수 있다 — MCP로 데이터를 가져와, A2UI 설계도를 AG-UI로 실어 화면에 띄운다</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif">
+  <rect width="900" height="600" fill="#FAF7F2"/>
+  <text x="450" y="34" font-size="20" font-weight="800" fill="#002C5F" text-anchor="middle">에이전트가 화면을 보여주는 세 가지 방법 — "식당 예약해줘"</text>
+  <text x="450" y="58" font-size="13" fill="#666666" text-anchor="middle">A2UI는 편리함과 안전 사이의 가운데 길이다</text>
+
+  <!-- 1 텍스트 -->
+  <rect x="30" y="80" width="270" height="420" rx="14" fill="#F2EDE4" stroke="#8A8478" stroke-width="2"/>
+  <text x="165" y="108" font-size="14" font-weight="800" fill="#555555" text-anchor="middle">① 텍스트만</text>
+  <rect x="50" y="124" width="230" height="40" rx="10" fill="#FFFFFF"/>
+  <text x="62" y="149" font-size="10.5" fill="#1A1A1A">🤖 몇 시가 좋으세요?</text>
+  <rect x="100" y="172" width="180" height="34" rx="10" fill="#E8EEF7"/>
+  <text x="270" y="194" font-size="10.5" fill="#1A1A1A" text-anchor="end">저녁 7시쯤요</text>
+  <rect x="50" y="214" width="230" height="40" rx="10" fill="#FFFFFF"/>
+  <text x="62" y="239" font-size="10.5" fill="#1A1A1A">🤖 몇 분이세요?</text>
+  <rect x="100" y="262" width="180" height="34" rx="10" fill="#E8EEF7"/>
+  <text x="270" y="284" font-size="10.5" fill="#1A1A1A" text-anchor="end">네 명이요</text>
+  <rect x="50" y="304" width="230" height="40" rx="10" fill="#FFFFFF"/>
+  <text x="62" y="329" font-size="10.5" fill="#1A1A1A">🤖 7시는 꽉 찼는데요…</text>
+  <text x="50" y="376" font-size="10.5" font-weight="700" fill="#0F766E">✓ 안전 — 글자만 오간다</text>
+  <text x="50" y="398" font-size="10.5" font-weight="700" fill="#B91C1C">✕ 질문이 한 번에 하나</text>
+  <text x="50" y="420" font-size="10.5" font-weight="700" fill="#B91C1C">✕ 빈 시간대를 한눈에 못 본다</text>
+  <text x="50" y="450" font-size="10" fill="#666666">왕복이 많고 실수가 잦다</text>
+
+  <!-- 2 코드 생성 -->
+  <rect x="315" y="80" width="270" height="420" rx="14" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/>
+  <text x="450" y="108" font-size="14" font-weight="800" fill="#B91C1C" text-anchor="middle">② 코드를 생성해 보낸다</text>
+  <rect x="335" y="124" width="230" height="150" rx="10" fill="#0D1B2E"/>
+  <g font-family="'JetBrains Mono', Menlo, monospace" font-size="10" fill="#AAB9CF">
+    <text x="347" y="146">&lt;div class="picker"&gt;</text>
+    <text x="347" y="164">  &lt;input type="date"&gt;</text>
+    <text x="347" y="182">  &lt;script&gt;</text>
+    <text x="347" y="200" fill="#FF9B9B">   fetch(??? )</text>
+    <text x="347" y="218">  &lt;/script&gt;</text>
+    <text x="347" y="236">&lt;/div&gt;</text>
+    <text x="347" y="260" fill="#7FD1A8">AI가 방금 쓴 코드</text>
+  </g>
+  <text x="335" y="304" font-size="10.5" font-weight="700" fill="#065F46">✓ 무엇이든 그릴 수 있다</text>
+  <text x="335" y="328" font-size="10.5" font-weight="700" fill="#B91C1C">✕ 신뢰할 수 없는 코드를 실행</text>
+  <text x="335" y="352" font-size="10.5" font-weight="700" fill="#B91C1C">✕ 앱 디자인과 따로 논다</text>
+  <text x="335" y="376" font-size="10.5" font-weight="700" fill="#B91C1C">✕ 웹에서만 — 네이티브 앱은?</text>
+  <text x="335" y="410" font-size="10" fill="#555555">격리(샌드박스)로 위험을 줄일 순 있다</text>
+  <text x="335" y="428" font-size="10" fill="#555555">→ MCP Apps가 이 방향</text>
+
+  <!-- 3 A2UI -->
+  <rect x="600" y="80" width="270" height="420" rx="14" fill="#E6F7F1" stroke="#0F766E" stroke-width="3.5"/>
+  <text x="735" y="108" font-size="14" font-weight="800" fill="#0F766E" text-anchor="middle">③ 설계도를 보낸다 (A2UI)</text>
+  <rect x="620" y="124" width="230" height="90" rx="10" fill="#0D1B2E"/>
+  <g font-family="'JetBrains Mono', Menlo, monospace" font-size="10" fill="#AAB9CF">
+    <text x="632" y="146">{"id":"date",</text>
+    <text x="632" y="164"> "component":"DateTimeInput"}</text>
+    <text x="632" y="182">{"id":"pax",</text>
+    <text x="632" y="200"> "component":"Slider"}</text>
+  </g>
+  <text x="735" y="234" font-size="10" fill="#555555" text-anchor="middle">↓ 앱이 자기 부품으로 조립</text>
+  <rect x="620" y="244" width="230" height="90" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+  <rect x="636" y="258" width="198" height="26" rx="6" fill="#E8EEF7"/>
+  <text x="648" y="275" font-size="10" fill="#002C5F">📅 12월 31일 · 19:00</text>
+  <rect x="636" y="292" width="198" height="8" rx="4" fill="#EDE8DF"/>
+  <rect x="636" y="292" width="99" height="8" rx="4" fill="#0F766E"/>
+  <text x="636" y="322" font-size="10" fill="#555555">인원 4명</text>
+  <rect x="770" y="308" width="64" height="20" rx="6" fill="#0F766E"/>
+  <text x="802" y="322" font-size="9.5" font-weight="700" fill="#FFF" text-anchor="middle">예약</text>
+  <text x="620" y="358" font-size="10.5" font-weight="700" fill="#0F766E">✓ 데이터일 뿐 — 코드가 아니다</text>
+  <text x="620" y="380" font-size="10.5" font-weight="700" fill="#0F766E">✓ 앱 디자인 그대로</text>
+  <text x="620" y="402" font-size="10.5" font-weight="700" fill="#0F766E">✓ 웹·iOS·안드로이드 모두</text>
+  <text x="620" y="424" font-size="10.5" font-weight="700" fill="#B45309">△ 앱이 허락한 부품까지만</text>
+  <text x="620" y="456" font-size="10" fill="#555555">"부품 목록(카탈로그)" 안에서만</text>
+  <text x="620" y="474" font-size="10" fill="#555555">조합할 수 있다 — 이것이 안전의 근거</text>
+
+  <rect x="30" y="514" width="840" height="72" rx="12" fill="#0D1B2E"/>
+  <text x="450" y="540" font-size="12.5" font-weight="800" fill="#FFF" text-anchor="middle">핵심 한 문장: "A2UI는 실행 가능한 코드가 아니라 선언적 데이터 형식이다" (구글 발표문)</text>
+  <text x="450" y="562" font-size="10.5" fill="#AAB9CF" text-anchor="middle">에이전트는 "무엇을" 보여줄지만 말하고, "어떻게" 그릴지는 앱이 정한다</text>
+  <text x="450" y="578" font-size="10" fill="#7FD1A8" text-anchor="middle">「모바일 앱 개발 스택 지도」의 선언형 UI를 에이전트에게 적용한 것</text>
+</svg>
