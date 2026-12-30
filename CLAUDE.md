@@ -23,7 +23,7 @@ npx serve   # 로컬 서버 — index.html은 docs.json을 fetch하므로 file:/
 
 ### docs.json = 단일 진실 공급원
 
-문서 목록 렌더링(index.html), 검색, 다운로드할 자산 목록, 버전 갱신 감지가 전부 `docs.json` 하나에서 나온다. 각 항목: `id`(파일명에서 .html 뗀 것 — localStorage 키로도 사용), `file`, `version`(내용 수정 시 수동 +1), `assets`(문서가 참조하는 SVG 전부).
+문서 목록 렌더링(index.html), 검색, 다운로드할 자산 목록, 버전 갱신 감지가 전부 `docs.json` 하나에서 나온다. 각 항목: `id`(파일명에서 .html 뗀 것 — localStorage 키로도 사용), `file`, `version`(내용 수정 시 수동 +1), `assets`(문서가 참조하는 SVG 전부), `created`(최초 작성 시각 `YYYY-MM-DDTHH:MM` — 홈 화면은 카테고리 순서는 docs.json 등장 순서를 따르되 **카테고리 안에서는 created 최신순**으로 정렬하고, 14일 이내 문서에 NEW 배지를 단다. 그래서 docs.json 안에서의 위치는 같은 group끼리 인접하기만 하면 되고 정렬 순서는 신경 쓰지 않아도 된다).
 
 ### 디렉토리 구조
 
@@ -78,7 +78,7 @@ localStorage 키는 `kdb-` 접두사: `kdb-theme`, `kdb-pos:{docId}`, `kdb-recen
 
 이 저장소는 여러 PC에서 사용한다. **작업 시작 전 `git pull`, 작업 완료 후 커밋·push**를 기본 리듬으로 한다.
 
-**새 문서 추가** (아래를 모두 해야 "완료"): ① 기존 문서 복제 → `docs/`에 작성 (SVG는 `docs/img/`) ② `docs.json`에 항목 추가 — `file`은 `docs/….html`, assets에 참조 SVG 전부 나열, **같은 `group`끼리 인접 배치**(홈 화면이 순회하며 라벨을 찍으므로 떨어져 있으면 라벨 중복 표시) ③ `index.html`의 `<noscript>` 폴백 목록에 링크 추가 ④ §0 끝에 개념 그래프(위 문서 페이지 구조 4번 스키마)를 넣고 앵커가 실존하는지 확인 ⑤ 다른 문서를 언급할 때는 「제목」만 쓰지 말고 `<a href="다른문서.html">「제목」</a>`로 실제 링크를 걸고, 관련 문서의 "함께 읽기" 표에 역링크 행을 추가 ⑥ `python3 scripts/build-graph.py`로 graph.json 재생성(미해결 언급·고립 노드가 찍히면 별칭 또는 링크 보강) ⑦ 로컬 검증(아래) ⑧ 커밋·push
+**새 문서 추가** (아래를 모두 해야 "완료"): ① 기존 문서 복제 → `docs/`에 작성 (SVG는 `docs/img/`) ② `docs.json`에 항목 추가 — `file`은 `docs/….html`, assets에 참조 SVG 전부 나열, `created`에 지금 시각, **같은 `group`끼리 인접 배치**(홈 화면이 순회하며 라벨을 찍으므로 떨어져 있으면 라벨 중복 표시) ③ `index.html`의 `<noscript>` 폴백 목록에 링크 추가 ④ §0 끝에 개념 그래프(위 문서 페이지 구조 4번 스키마)를 넣고 앵커가 실존하는지 확인 ⑤ 다른 문서를 언급할 때는 「제목」만 쓰지 말고 `<a href="다른문서.html">「제목」</a>`로 실제 링크를 걸고, 관련 문서의 "함께 읽기" 표에 역링크 행을 추가 ⑥ `python3 scripts/build-graph.py`로 graph.json 재생성(미해결 언급·고립 노드가 찍히면 별칭 또는 링크 보강) ⑦ 로컬 검증(아래) ⑧ 커밋·push
 
 **기존 문서 수정** (아래를 모두 해야 "완료"): HTML 수정 → `docs.json`의 해당 `version` +1 → 참조를 추가·삭제했다면 `python3 scripts/build-graph.py` → 로컬 검증 → 커밋·push
 

@@ -36,7 +36,8 @@
         "docs/img/db-vehicle-map.svg",
         "docs/img/db-seven-questions.svg",
         "docs/img/db-decision-tree.svg"
-      ]
+      ],
+      "created": "2026-07-17T03:01"
     },
     {
       "id": "postgresql",
@@ -59,7 +60,8 @@
         "docs/img/pg-two-words.svg",
         "docs/img/pg-sockets.svg",
         "docs/img/pg-absorb.svg"
-      ]
+      ],
+      "created": "2026-08-26T16:45"
     },
     {
       "id": "ontology-kg",
@@ -84,7 +86,8 @@
         "docs/img/kg-build.svg",
         "docs/img/kg-mail-build.svg",
         "docs/img/kg-mail-query.svg"
-      ]
+      ],
+      "created": "2026-08-24T15:39"
     },
     {
       "id": "nas-data-strategy",
@@ -109,7 +112,8 @@
         "docs/img/ns-roles.svg",
         "docs/img/ns-rig-compare.svg",
         "docs/img/ns-raid.svg"
-      ]
+      ],
+      "created": "2026-08-01T23:13"
     },
     {
       "id": "git-github",
@@ -133,7 +137,8 @@
         "docs/img/git-four-areas.svg",
         "docs/img/git-grass-conditions.svg",
         "docs/img/git-pr-flow.svg"
-      ]
+      ],
+      "created": "2026-07-17T21:04"
     },
     {
       "id": "oss-license",
@@ -156,7 +161,8 @@
         "docs/img/lic-two-directions.svg",
         "docs/img/lic-spectrum.svg",
         "docs/img/lic-workflow.svg"
-      ]
+      ],
+      "created": "2026-08-08T10:05"
     },
     {
       "id": "saas-anatomy",
@@ -180,7 +186,8 @@
         "docs/img/sa-tenancy.svg",
         "docs/img/sa-subscription.svg",
         "docs/img/sa-metrics.svg"
-      ]
+      ],
+      "created": "2026-08-11T07:34"
     },
     {
       "id": "job-landscape",
@@ -203,7 +210,8 @@
         "docs/img/jt-ownership.svg",
         "docs/img/jt-last-mile.svg",
         "docs/img/jt-landscape.svg"
-      ]
+      ],
+      "created": "2026-08-17T22:05"
     },
     {
       "id": "network-comm",
@@ -227,7 +235,8 @@
         "docs/img/net-http-evolution.svg",
         "docs/img/net-tls-handshake.svg",
         "docs/img/net-realtime-compare.svg"
-      ]
+      ],
+      "created": "2026-07-19T05:09"
     },
     {
       "id": "dev-os-comparison",
@@ -256,7 +265,8 @@
         "docs/img/os-cpu-efficiency.svg",
         "docs/img/os-llm-two-walls.svg",
         "docs/img/os-windows-strengths.svg"
-      ]
+      ],
+      "created": "2026-07-20T18:39"
     },
     {
       "id": "virtualization",
@@ -280,7 +290,8 @@
         "docs/img/vt-ubuntu.svg",
         "docs/img/vt-vm-container.svg",
         "docs/img/vt-spectrum.svg"
-      ]
+      ],
+      "created": "2026-08-20T15:41"
     },
     {
       "id": "windows-com",
@@ -307,7 +318,8 @@
         "docs/img/com-performance.svg",
         "docs/img/com-apple-events.svg",
         "docs/img/com-win-vs-mac.svg"
-      ]
+      ],
+      "created": "2026-07-23T19:46"
     },
     {
       "id": "mobile-stack",
@@ -332,7 +344,8 @@
         "docs/img/mb-landscape.svg",
         "docs/img/mb-decision.svg",
         "docs/img/mb-rendering.svg"
-      ]
+      ],
+      "created": "2026-09-20T12:54"
     },
     {
       "id": "apple-app-dev",
@@ -358,7 +371,8 @@
         "docs/img/ax-language-paths.svg",
         "docs/img/ax-swift-when.svg",
         "docs/img/ax-uikit-swiftui.svg"
-      ]
+      ],
+      "created": "2026-08-07T22:17"
     },
     {
       "id": "app-release",
@@ -381,7 +395,8 @@
         "docs/img/am-three-gates.svg",
         "docs/img/am-settings.svg",
         "docs/img/am-update-flow.svg"
-      ]
+      ],
+      "created": "2026-08-11T20:55"
     },
     {
       "id": "tech-stack",
@@ -407,7 +422,8 @@
         "docs/img/ts-runtime-framework.svg",
         "docs/img/ts-compile-vs-interpret.svg",
         "docs/img/ts-layered-stack.svg"
-      ]
+      ],
+      "created": "2026-07-25T02:39"
     },
     {
       "id": "dev-ecosystem",
@@ -430,7 +446,8 @@
         "docs/img/eco-layers.svg",
         "docs/img/eco-buildtime.svg",
         "docs/img/eco-merge.svg"
-      ]
+      ],
+      "created": "2026-08-04T19:21"
     },
     {
       "id": "sdk-toolchain",
@@ -454,7 +471,8 @@
         "docs/img/sk-taxonomy.svg",
         "docs/img/sk-mac-windows.svg",
         "docs/img/sk-what-is-sdk.svg"
-      ]
+      ],
+      "created": "2026-09-05T13:41"
     },
     {
       "id": "software-requirements",
@@ -479,7 +497,8 @@
         "docs/img/rq-ears.svg",
         "docs/img/rq-traceability.svg",
         "docs/img/rq-speckit.svg"
-      ]
+      ],
+      "created": "2026-09-03T09:29"
     },
     {
       "id": "ai-dev-process",
@@ -503,7 +522,8 @@
         "docs/img/dp-cycle.svg",
         "docs/img/dp-llm-roles.svg",
         "docs/img/dp-review.svg"
-      ]
+      ],
+      "created": "2026-07-29T14:55"
     },
     {
       "id": "ci-cd",
@@ -526,7 +546,8 @@
         "docs/img/cc-cd-two.svg",
         "docs/img/cc-tools.svg",
         "docs/img/cc-strategies.svg"
-      ]
+      ],
+      "created": "2026-08-18T03:55"
     },
     {
       "id": "transformer",
@@ -551,7 +572,8 @@
         "docs/img/tf-challengers.svg",
         "docs/img/tf-decoder-families.svg",
         "docs/img/tf-decoding-strategies.svg"
-      ]
+      ],
+      "created": "2026-09-01T11:22"
     },
     {
       "id": "local-llm-agent",
@@ -579,7 +601,8 @@
         "docs/img/llm-local-stack.svg",
         "docs/img/llm-mlx-omlx.svg",
         "docs/img/llm-lora-vs-rag.svg"
-      ]
+      ],
+      "created": "2026-07-19T06:05"
     },
     {
       "id": "llm-factory",
@@ -602,7 +625,8 @@
         "docs/img/lf-architecture.svg",
         "docs/img/lf-goal-loop.svg",
         "docs/img/lf-memory.svg"
-      ]
+      ],
+      "created": "2026-07-28T06:31"
     },
     {
       "id": "local-llm-models",
@@ -625,7 +649,8 @@
         "docs/img/lm-principles.svg",
         "docs/img/lm-tiers.svg",
         "docs/img/lm-quant.svg"
-      ]
+      ],
+      "created": "2026-07-30T22:27"
     },
     {
       "id": "claude-extensions",
@@ -653,7 +678,8 @@
         "docs/img/cx-loop-patterns.svg",
         "docs/img/cx-recursive-loop.svg",
         "docs/img/cx-graph-engineering.svg"
-      ]
+      ],
+      "created": "2026-07-21T06:51"
     },
     {
       "id": "claude-confusables",
@@ -677,7 +703,8 @@
         "docs/img/cf-map.svg",
         "docs/img/cf-files.svg",
         "docs/img/cf-decision.svg"
-      ]
+      ],
+      "created": "2026-11-18T06:01"
     },
     {
       "id": "ai-orchestration",
@@ -700,7 +727,8 @@
         "docs/img/or-ladder.svg",
         "docs/img/or-resources.svg",
         "docs/img/or-patterns.svg"
-      ]
+      ],
+      "created": "2026-08-30T12:11"
     },
     {
       "id": "agent-protocols",
@@ -724,7 +752,8 @@
         "docs/img/ap-map.svg",
         "docs/img/ap-three-ways.svg",
         "docs/img/ap-catalog.svg"
-      ]
+      ],
+      "created": "2026-12-30T22:42"
     },
     {
       "id": "claude-code-internals",
@@ -752,7 +781,8 @@
         "docs/img/cc-harness-blueprint.svg",
         "docs/img/cc-llamacpp.svg",
         "docs/img/cc-two-dialects.svg"
-      ]
+      ],
+      "created": "2026-07-24T18:56"
     },
     {
       "id": "llm-judge",
@@ -777,7 +807,8 @@
         "docs/img/lj-lifecycle.svg",
         "docs/img/lj-biases.svg",
         "docs/img/lj-local-loop.svg"
-      ]
+      ],
+      "created": "2026-07-25T15:02"
     },
     {
       "id": "resident-agents",
@@ -806,7 +837,8 @@
         "docs/img/ra-security.svg",
         "docs/img/ra-hardware.svg",
         "docs/img/ra-goal.svg"
-      ]
+      ],
+      "created": "2026-07-25T20:49"
     },
     {
       "id": "physical-ai",
@@ -831,7 +863,8 @@
         "docs/img/phys-vla-dual.svg",
         "docs/img/phys-sim-to-real.svg",
         "docs/img/phys-dev-stack.svg"
-      ]
+      ],
+      "created": "2026-07-23T19:24"
     },
     {
       "id": "functional-safety",
@@ -854,7 +887,8 @@
         "docs/img/fs-watchdog-evolution.svg",
         "docs/img/fs-three-level.svg",
         "docs/img/fs-qa-sequence.svg"
-      ]
+      ],
+      "created": "2026-08-17T19:51"
     },
     {
       "id": "paper-jlens",
@@ -879,7 +913,8 @@
         "docs/img/jlens-practical.svg",
         "docs/img/jlens-brain-bridge.svg",
         "docs/img/jlens-brain-regions.svg"
-      ]
+      ],
+      "created": "2026-07-22T06:03"
     },
     {
       "id": "ai-hw-processors",
@@ -910,7 +945,8 @@
         "docs/img/npu-unified-memory.svg",
         "docs/img/tpu-systolic-dataflow.svg",
         "docs/img/tpu-ici-vs-nvlink.svg"
-      ]
+      ],
+      "created": "2026-07-17T03:01"
     },
     {
       "id": "ai-hw-memory",
@@ -938,7 +974,8 @@
         "docs/img/mem-hbm-tsv.svg",
         "docs/img/mem-cowos-package.svg",
         "docs/img/mem-kvcache-growth.svg"
-      ]
+      ],
+      "created": "2026-07-17T03:01"
     },
     {
       "id": "design-system",
@@ -957,7 +994,8 @@
         "Components"
       ],
       "version": 3,
-      "assets": []
+      "assets": [],
+      "created": "2026-07-17T03:01"
     }
   ]
 }

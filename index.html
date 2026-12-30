@@ -118,6 +118,12 @@ a.doc-card:active { transform: scale(.985); }
   font-family: 'JetBrains Mono', monospace;
 }
 .arrow { color: var(--text-muted); flex-shrink: 0; }
+.doc-date { font-size: 10.5px; color: var(--text-muted); margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
+.badge-new {
+  display: inline-block; vertical-align: 2px; margin-left: 6px;
+  font-size: 9.5px; font-weight: 800; letter-spacing: .06em; padding: 1px 7px; border-radius: 100px;
+  background: #B91C1C; color: #fff;
+}
 
 footer { text-align: center; font-size: 11.5px; color: var(--text-muted); padding: 10px 16px 40px; }
 </style>
@@ -199,7 +205,14 @@ window.__kdbLoadedAt = Date.now();
   try {
     const res = await fetch('docs.json', { cache: 'no-cache' });  // ETag 재검증 — 10분 HTTP 캐시로 새 문서가 늦게 보이는 문제 방지
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const { docs } = await res.json();
+    const { docs: raw } = await res.json();
+    /* 카테고리 순서는 docs.json에 처음 등장한 순서를 유지하고,
+       카테고리 안에서는 created(최초 커밋 시각) 최신순 — 새 문서가 맨 위에 온다 */
+    const order = [];
+    raw.forEach(d => { if (!order.includes(d.group)) order.push(d.group); });
+    const docs = order.flatMap(gr => raw.filter(d => d.group === gr)
+      .sort((a, b) => (b.created || '').localeCompare(a.created || '')));
+    const NEW_DAYS = 14, now = Date.now();
 
     const frag = document.createDocumentFragment();
     let currentGroup = null;
@@ -230,6 +243,13 @@ window.__kdbLoadedAt = Date.now();
       body.className = 'doc-body';
       const h2 = document.createElement('h2');
       h2.textContent = d.title;
+      const createdAt = d.created ? new Date(d.created) : null;
+      if (createdAt && (now - createdAt) / 864e5 <= NEW_DAYS) {
+        const nb = document.createElement('span');
+        nb.className = 'badge-new';
+        nb.textContent = 'NEW';
+        h2.appendChild(nb);
+      }
       const p = document.createElement('p');
       p.textContent = d.desc;
       const meta = document.createElement('div');
@@ -241,6 +261,12 @@ window.__kdbLoadedAt = Date.now();
         meta.appendChild(chip);
       }
       body.append(h2, p, meta);
+      if (d.created) {
+        const dt = document.createElement('div');
+        dt.className = 'doc-date';
+        dt.textContent = d.created.slice(0, 10).replace(/-/g, '.') + ' 작성';
+        body.appendChild(dt);
+      }
 
       card.insertAdjacentHTML('beforeend',
         '<svg class="arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7,4 12,9 7,14"/></svg>');
