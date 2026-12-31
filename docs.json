@@ -309,7 +309,7 @@
         "자동화",
         "AppleScript"
       ],
-      "version": 6,
+      "version": 7,
       "assets": [
         "docs/img/com-what.svg",
         "docs/img/com-how.svg",
@@ -698,7 +698,7 @@
         "Hook",
         "Subagent"
       ],
-      "version": 2,
+      "version": 3,
       "assets": [
         "docs/img/cf-map.svg",
         "docs/img/cf-files.svg",
@@ -747,13 +747,38 @@
         "A2A",
         "AG-UI"
       ],
-      "version": 1,
+      "version": 2,
       "assets": [
         "docs/img/ap-map.svg",
         "docs/img/ap-three-ways.svg",
         "docs/img/ap-catalog.svg"
       ],
       "created": "2026-12-30T22:42"
+    },
+    {
+      "id": "api-vs-mcp",
+      "title": "API와 MCP",
+      "desc": "서비스의 문(API)과 AI가 그 문들을 같은 방식으로 여는 손잡이(MCP) — 누가 읽나, 감싸는 구조, 앱을 조작할 때의 차이",
+      "file": "docs/api-vs-mcp.html",
+      "group": "AI · LLM",
+      "icon": "🔌",
+      "gradient": [
+        "#0D1B2E",
+        "#0F766E"
+      ],
+      "tags": [
+        "API",
+        "MCP",
+        "앱 조작",
+        "N×M"
+      ],
+      "version": 1,
+      "assets": [
+        "docs/img/mx-nxm.svg",
+        "docs/img/mx-layers.svg",
+        "docs/img/mx-app-ladder.svg"
+      ],
+      "created": "2027-01-01T00:16"
     },
     {
       "id": "claude-code-internals",

@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>API와 MCP — 서비스의 문, 그리고 AI가 그 문을 여는 공통 손잡이</title>
+<script>/* FOUC 방지: 스타일 적용 전 테마 확정 */(function(){try{var t=localStorage.getItem('kdb-theme')||'system';if(t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/dark.css">
+<script src="../assets/app.js" defer></script>
+<style>
+/* ─── Design Tokens (Hyundai-Inspired Design System v1.0) ─── */
+:root {
+  --bg-primary: #F2EDE4;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FAF7F2;
+  --bg-dark: #0D1B2E;
+  --navy-900: #002C5F;
+  --navy-700: #003F8A;
+  --navy-500: #1A5CB5;
+  --navy-300: #5B8DD9;
+  --navy-100: #E8EEF7;
+  --text-primary: #1A1A1A;
+  --text-secondary: #555555;
+  --text-muted: #8A8A8A;
+  --text-inverse: #FFFFFF;
+  --border: #D5CFBF;
+  --border-strong: #B5AFA5;
+  --green: #00AA6C;
+  --green-light: #E6F7F1;
+  --amber: #E8962A;
+  --amber-light: #FEF3E2;
+  --red: #DC2626;
+  --red-light: #FEE2E2;
+  --purple: #6B21A8;
+  --purple-light: #F3E8FF;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-6: 24px; --sp-8: 32px; --sp-12: 48px; --sp-16: 64px;
+  --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  display: flex;
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ─── Sidebar ─── */
+#sidebar {
+  width: 230px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--navy-900);
+  color: var(--text-inverse);
+  padding: var(--sp-8) 0;
+  flex-shrink: 0;
+  z-index: 50;
+}
+#sidebar .brand {
+  padding: 0 var(--sp-6) var(--sp-6);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  margin-bottom: var(--sp-4);
+}
+#sidebar .brand h2 { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: var(--sp-1); }
+#sidebar .brand p { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.4; }
+#sidebar nav a {
+  display: block;
+  padding: 7px var(--sp-6);
+  font-size: 13px;
+  color: rgba(255,255,255,.65);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  transition: all .2s;
+}
+#sidebar nav a.sub { padding-left: 40px; font-size: 12px; color: rgba(255,255,255,.5); }
+#sidebar nav a:hover, #sidebar nav a.active {
+  color: #fff;
+  background: rgba(255,255,255,.07);
+  border-left-color: var(--amber);
+}
+#sidebar .foot { padding: var(--sp-6); font-size: 11px; color: rgba(255,255,255,.35); border-top: 1px solid rgba(255,255,255,.1); margin-top: var(--sp-4); }
+
+/* ─── Main ─── */
+main { flex: 1; min-width: 0; padding: 0 var(--sp-12) var(--sp-16); max-width: 1020px; }
+
+section { margin-bottom: 90px; scroll-margin-top: 24px; }
+
+.section-header { border-bottom: 2px solid var(--navy-900); padding-bottom: var(--sp-3); margin-bottom: var(--sp-8); }
+.section-header .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin-bottom: 2px; }
+.section-header h2 { font-size: 26px; font-weight: 800; color: var(--navy-900); }
+.section-header p { font-size: 14px; color: var(--text-muted); margin-top: var(--sp-1); }
+
+h3 { font-size: 17px; font-weight: 700; color: var(--navy-900); margin: var(--sp-8) 0 var(--sp-4); }
+h3 .num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--navy-900); color: #fff; font-size: 13px; margin-right: 8px; vertical-align: -4px; }
+p.body { margin-bottom: var(--sp-4); color: var(--text-primary); }
+strong { color: var(--navy-900); }
+
+/* ─── Hero ─── */
+#hero {
+  background: linear-gradient(135deg, var(--bg-dark) 0%, #0F766E 55%, #B45309 130%);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  color: #fff;
+  padding: 64px 56px 56px;
+  margin: 0 calc(-1 * var(--sp-4)) 64px;
+  position: relative;
+  overflow: hidden;
+}
+#hero .wave { position: absolute; right: -60px; bottom: -80px; opacity: .08; pointer-events: none; }
+#hero .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: var(--sp-3); }
+#hero h1 { font-size: 38px; font-weight: 800; line-height: 1.25; margin-bottom: var(--sp-4); }
+#hero h1 .thin { font-weight: 300; font-size: 26px; display: block; color: rgba(255,255,255,.75); margin-top: 4px; }
+#hero .sub { font-size: 15px; color: rgba(255,255,255,.75); max-width: 640px; margin-bottom: var(--sp-6); }
+#hero .tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+#hero .tag { padding: 5px 14px; border-radius: 100px; background: rgba(255,255,255,.12); font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+
+/* ─── Cards & grids ─── */
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); margin: var(--sp-6) 0; }
+.card-grid.g4 { grid-template-columns: repeat(4, 1fr); }
+.card-grid.g2 { grid-template-columns: repeat(2, 1fr); }
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-6);
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s, box-shadow .2s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.card h4 { font-size: 15px; font-weight: 700; color: var(--navy-900); margin-bottom: var(--sp-2); }
+.card p { font-size: 13px; color: var(--text-secondary); }
+
+.stat-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--sp-6); text-align: center; }
+.stat-card .stat-value { font-size: 34px; font-weight: 800; color: var(--navy-900); font-family: 'JetBrains Mono', monospace; line-height: 1.1; margin-bottom: var(--sp-2); }
+.stat-card .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+/* ─── Callouts ─── */
+.callout {
+  display: flex; gap: var(--sp-3); align-items: flex-start;
+  border-radius: var(--radius-md); padding: var(--sp-4) var(--sp-6);
+  margin: var(--sp-4) 0; font-size: 14px;
+}
+.callout .icon { font-size: 18px; line-height: 1.4; flex-shrink: 0; }
+.callout.navy { background: var(--navy-100); border-left: 4px solid var(--navy-900); }
+.callout.green { background: var(--green-light); border-left: 4px solid var(--green); }
+.callout.amber { background: var(--amber-light); border-left: 4px solid var(--amber); }
+.callout.red { background: var(--red-light); border-left: 4px solid var(--red); }
+.callout.purple { background: var(--purple-light); border-left: 4px solid var(--purple); }
+
+/* ─── Badges ─── */
+.badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 100px; font-size: 12px; font-weight: 600; margin-right: 4px; }
+.badge-blue { background: var(--navy-100); color: var(--navy-900); }
+.badge-green { background: var(--green-light); color: #065F46; }
+.badge-amber { background: var(--amber-light); color: #B45309; }
+.badge-red { background: var(--red-light); color: var(--red); }
+
+/* ─── Tables ─── */
+.tbl-wrap { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-sm); margin: var(--sp-4) 0 var(--sp-6); }
+table.ds { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--bg-secondary); }
+table.ds thead tr { background: var(--navy-900); color: #fff; }
+table.ds thead th { padding: 12px 14px; text-align: left; font-weight: 600; font-size: 13px; white-space: nowrap; }
+table.ds tbody tr { border-bottom: 1px solid var(--border); }
+table.ds tbody tr:last-child { border-bottom: none; }
+table.ds tbody tr:nth-child(even) { background: var(--bg-card); }
+table.ds tbody tr:hover { background: var(--navy-100); }
+table.ds tbody td { padding: 11px 14px; vertical-align: top; }
+table.ds td.hl { font-weight: 700; color: var(--navy-900); white-space: nowrap; }
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+
+/* ─── 출처 리스트 ─── */
+ul.refs { margin: var(--sp-4) 0 var(--sp-6) 0; padding-left: 0; list-style: none; }
+ul.refs li { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--sp-3) var(--sp-6); margin-bottom: var(--sp-2); font-size: 13.5px; }
+ul.refs li a { color: var(--navy-500); font-weight: 600; text-decoration: none; word-break: break-all; }
+ul.refs li a:hover { text-decoration: underline; }
+ul.refs li .ref-note { display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* ─── Figure / images ─── */
+figure {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-4);
+  margin: var(--sp-6) 0;
+  box-shadow: var(--shadow-sm);
+}
+figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); cursor: zoom-in; transition: opacity .2s; }
+figure img:hover { opacity: .92; }
+figure figcaption { font-size: 12.5px; color: var(--text-muted); text-align: center; padding-top: var(--sp-3); }
+figure figcaption .zoom-hint { color: var(--navy-500); font-weight: 600; }
+.fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ─── Code block ─── */
+pre.code {
+  background: var(--bg-dark); color: #E8EEF7;
+  border-radius: var(--radius-md); padding: var(--sp-6);
+  font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+  line-height: 1.7; overflow-x: auto; margin: var(--sp-4) 0;
+}
+pre.code .c { color: #8A9BB5; }   /* comment */
+pre.code .k { color: #E8962A; }   /* keyword */
+pre.code .s { color: #7FD1A8; }   /* string */
+pre.code .f { color: #5B8DD9; }   /* function/field */
+pre.code .title-bar { display:block; color:#8A9BB5; border-bottom:1px solid rgba(255,255,255,.12); padding-bottom:8px; margin-bottom:10px; font-size:11px; letter-spacing:.05em; }
+
+/* ─── Details / accordion ─── */
+details.acc {
+  background: var(--bg-secondary); border: 1px solid var(--border);
+  border-radius: var(--radius-md); margin: var(--sp-3) 0; overflow: hidden;
+}
+details.acc summary {
+  padding: var(--sp-4) var(--sp-6); cursor: pointer; font-weight: 700; font-size: 14px;
+  color: var(--navy-900); list-style: none; display: flex; align-items: center; gap: 10px;
+  transition: background .2s; user-select: none;
+}
+details.acc summary::-webkit-details-marker { display: none; }
+details.acc summary::before { content: '+'; font-family:'JetBrains Mono',monospace; font-weight:700; color: var(--amber); font-size: 16px; }
+details.acc[open] summary::before { content: '−'; }
+details.acc summary:hover { background: var(--navy-100); }
+details.acc .acc-body { padding: 0 var(--sp-6) var(--sp-6); font-size: 14px; color: var(--text-secondary); }
+details.acc .acc-body p { margin-bottom: var(--sp-3); }
+
+/* ─── Lightbox ─── */
+#lightbox {
+  position: fixed; inset: 0; background: rgba(13,27,46,.92); z-index: 200;
+  display: none; align-items: center; justify-content: center; padding: 40px; cursor: zoom-out;
+}
+#lightbox.open { display: flex; }
+#lightbox img { max-width: 95%; max-height: 92vh; border-radius: var(--radius-md); background: var(--bg-primary); box-shadow: var(--shadow-lg); }
+
+/* ─── Top progress bar ─── */
+#progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: transparent; z-index: 100; }
+#progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--amber), var(--navy-500)); transition: width .1s; }
+
+/* ─── Back to top ─── */
+#to-top {
+  position: fixed; right: 28px; bottom: 28px; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--navy-900); color: #fff; border: none; cursor: pointer; font-size: 18px;
+  box-shadow: var(--shadow-md); opacity: 0; pointer-events: none; transition: all .25s; z-index: 90;
+}
+#to-top.show { opacity: 1; pointer-events: auto; }
+#to-top:hover { background: var(--navy-700); transform: translateY(-2px); }
+
+/* ─── Mobile: hamburger + drawer sidebar ─── */
+#menu-btn {
+  display: none; position: fixed; top: 14px; left: 14px; z-index: 120;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--navy-900); color: #fff; border: none; cursor: pointer;
+  box-shadow: var(--shadow-md); align-items: center; justify-content: center;
+}
+#menu-btn svg { width: 20px; height: 20px; }
+#backdrop {
+  display: none; position: fixed; inset: 0;
+  background: rgba(13,27,46,.55); z-index: 98;
+}
+#backdrop.show { display: block; }
+
+/* responsive */
+@media (max-width: 900px) {
+  #menu-btn { display: flex; }
+  #sidebar {
+    position: fixed; left: 0; top: 0; width: 258px;
+    transform: translateX(-105%); transition: transform .28s ease;
+    box-shadow: var(--shadow-lg); z-index: 99;
+  }
+  #sidebar.open { transform: translateX(0); }
+  #sidebar nav a { padding: 11px var(--sp-6); font-size: 14px; }
+  #sidebar nav a.sub { padding: 9px 40px; font-size: 13px; }
+  main { padding: 0 var(--sp-4) var(--sp-12); }
+  #hero {
+    margin: 0 calc(-1 * var(--sp-4)) 48px;
+    padding: 76px 22px 40px;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+  }
+  #hero h1 { font-size: 27px; }
+  #hero h1 .thin { font-size: 19px; }
+  #hero .sub { font-size: 14px; }
+  #hero .tag { padding: 4px 11px; font-size: 11px; }
+  section { margin-bottom: 64px; }
+  .section-header h2 { font-size: 21px; }
+  h3 { font-size: 16px; }
+  .card-grid, .card-grid.g4, .card-grid.g2 { grid-template-columns: 1fr; }
+  .stat-card .stat-value { font-size: 28px; }
+  figure { padding: var(--sp-2); }
+  .fig-scroll img { min-width: 660px; }   /* 도식을 축소하지 않고 가로 스크롤로 열람 */
+  #lightbox { align-items: flex-start; overflow: auto; padding: 12px; }
+  #lightbox img { max-width: none; max-height: none; width: 900px; }
+  figure figcaption { font-size: 11.5px; }
+  table.ds { font-size: 12.5px; min-width: 600px; }
+  table.ds th { width: auto !important; }                 /* 데스크톱용 고정 열 폭 해제 */
+  table.ds th:last-child, table.ds td:last-child { min-width: 240px; }  /* 설명 열 확보 */
+  table.ds td { word-break: keep-all; }                   /* 한국어 어절 단위 줄바꿈 */
+  table.ds thead th, table.ds tbody td { padding: 9px 10px; }
+  pre.code { font-size: 11px; padding: var(--sp-4); }
+  #to-top { right: 16px; bottom: 16px; width: 42px; height: 42px; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"><div id="progress-fill"></div></div>
+
+<!-- Mobile hamburger + backdrop -->
+<button id="menu-btn" aria-label="목차 열기" onclick="Drawer.toggle()">
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <line x1="3" y1="5" x2="17" y2="5"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="15" x2="17" y2="15"/>
+  </svg>
+</button>
+<div id="backdrop" onclick="Drawer.close()"></div>
+
+<style>
+.mx-anim { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 18px 14px 8px; margin: var(--sp-4) 0; }
+.mx-anim figcaption { font-size: 12.5px; color: var(--text-muted); text-align: center; padding: 8px 0 6px; }
+.mx-a1,.mx-a2,.mx-a3,.mx-a4,.mx-a5,.mx-a6 { opacity: 0; animation-duration: 15s; animation-iteration-count: infinite; animation-timing-function: ease-out; }
+@keyframes mxA1 { 0%, 3% { opacity: 0; } 7%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxA2 { 0%, 14% { opacity: 0; } 18%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxA3 { 0%, 25% { opacity: 0; } 29%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxA4 { 0%, 44% { opacity: 0; } 48%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxA5 { 0%, 58% { opacity: 0; } 62%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxA6 { 0%, 72% { opacity: 0; } 76%, 95% { opacity: 1; } 100% { opacity: 0; } }
+.mx-a1 { animation-name: mxA1; } .mx-a2 { animation-name: mxA2; } .mx-a3 { animation-name: mxA3; }
+.mx-a4 { animation-name: mxA4; } .mx-a5 { animation-name: mxA5; } .mx-a6 { animation-name: mxA6; }
+.mx-b1,.mx-b2,.mx-b3,.mx-b4,.mx-b5,.mx-b6,.mx-b7,.mx-b8 { opacity: 0; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-out; }
+@keyframes mxB1 { 0%, 2% { opacity: 0; } 6%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxB2 { 0%, 12% { opacity: 0; } 16%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxB3 { 0%, 22% { opacity: 0; } 26%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxB4 { 0%, 33% { opacity: 0; } 37%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxB5 { 0%, 44% { opacity: 0; } 48%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxB6 { 0%, 55% { opacity: 0; } 59%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxB7 { 0%, 66% { opacity: 0; } 70%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mxB8 { 0%, 77% { opacity: 0; } 81%, 95% { opacity: 1; } 100% { opacity: 0; } }
+.mx-b1 { animation-name: mxB1; } .mx-b2 { animation-name: mxB2; } .mx-b3 { animation-name: mxB3; } .mx-b4 { animation-name: mxB4; }
+.mx-b5 { animation-name: mxB5; } .mx-b6 { animation-name: mxB6; } .mx-b7 { animation-name: mxB7; } .mx-b8 { animation-name: mxB8; }
+@media (prefers-reduced-motion: reduce) {
+  .mx-anim * { animation: none !important; }
+  .mx-a1,.mx-a2,.mx-a3,.mx-a4,.mx-a5,.mx-a6,.mx-b1,.mx-b2,.mx-b3,.mx-b4,.mx-b5,.mx-b6,.mx-b7,.mx-b8 { opacity: 1 !important; }
+}
+@media (max-width: 720px) { .mx-anim .fig-scroll svg { min-width: 860px; } }
+</style>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside id="sidebar">
+  <div class="brand">
+    <h2>Knowledge DB</h2>
+    <p>API와 MCP</p>
+  </div>
+  <nav id="toc">
+    <a href="#overview">0. 한눈에 보기</a>
+    <a href="#concept-graph" class="sub">0-1. 개념 그래프 (인터랙티브)</a>
+    <a href="#api">1. API란 무엇인가</a>
+    <a href="#mcp">2. MCP란 무엇인가</a>
+    <a href="#reader">3. 결정적 차이 — 누가 읽나</a>
+    <a href="#nxm">4. N × M 문제</a>
+    <a href="#wrap">5. MCP는 API를 감싼다 — 코드로 보기</a>
+    <a href="#control">6. 앱을 조작할 때의 차이</a>
+    <a href="#control-anim" class="sub">6-1. 같은 앱, 두 가지 조작 (동적)</a>
+    <a href="#ladder">7. 앱 조작의 네 통로</a>
+    <a href="#session">8. MCP 한 판 — 메시지 순서</a>
+    <a href="#session-anim" class="sub">8-1. 세션 시퀀스 (동적)</a>
+    <a href="#security">9. 보안과 권한</a>
+    <a href="#cost">10. 비용 · 속도 · 결정성</a>
+    <a href="#decide">11. 언제 무엇을</a>
+    <a href="#myths">12. 흔한 오해</a>
+    <a href="#refs">13. 함께 읽기</a>
+  </nav>
+  <div class="foot">Hyundai-Inspired Design System v1.0<br>2027.01</div>
+</aside>
+
+<main>
+
+<div id="hero">
+  <svg class="wave" width="500" height="400" viewBox="0 0 500 400"><path d="M0,200 C100,120 200,280 300,200 C400,120 450,180 500,160 L500,400 L0,400 Z" fill="#fff"/><path d="M0,260 C120,180 220,330 340,250 C430,190 470,230 500,220 L500,400 L0,400 Z" fill="#fff" opacity=".5"/></svg>
+  <div class="eyebrow">API vs MCP · App Control</div>
+  <h1>API와 MCP<br><span class="thin">서비스의 문, 그리고 AI가 그 문을 여는 공통 손잡이</span></h1>
+  <p class="sub">"MCP는 API랑 뭐가 다른데?" — 둘 다 "프로그램이 다른 프로그램을 부르는 방법"이라 헷갈린다.
+  이 문서는 둘을 <strong>누가 읽는가</strong>(사람 개발자 vs AI 모델)로 가르고, MCP가 API를 대체하는 게 아니라 <strong>감싸는</strong> 구조를 코드로 보여준 뒤,
+  노션·엑셀 같은 <strong>실제 앱을 조작할 때</strong> 두 방식이 어떻게 다르게 움직이는지를 움직이는 그림으로 해부한다.</p>
+  <div class="tags">
+    <span class="tag">REST API</span><span class="tag">MCP</span><span class="tag">tools/call</span>
+    <span class="tag">N×M 문제</span><span class="tag">앱 자동화</span><span class="tag">권한</span>
+  </div>
+</div>
+
+<!-- 0 -->
+<section id="overview">
+  <div class="section-header">
+    <div class="eyebrow">Overview</div>
+    <h2>0. 한눈에 보기 — 네 문장</h2>
+    <p>급한 사람을 위한 요약</p>
+  </div>
+
+  <div class="card-grid g4">
+    <div class="stat-card"><div class="stat-value">문</div><div class="stat-label">API = 서비스가 열어둔 창구<br>사람이 읽고 코드로 옮긴다 (§1)</div></div>
+    <div class="stat-card"><div class="stat-value">손잡이</div><div class="stat-label">MCP = AI가 문들을 같은 방식으로<br>여는 규격 (§2)</div></div>
+    <div class="stat-card"><div class="stat-value">감쌈</div><div class="stat-label">MCP 서버 안에서<br>결국 API를 부른다 (§5)</div></div>
+    <div class="stat-card"><div class="stat-value">판단</div><div class="stat-label">흐름을 사람이 정하나<br>모델이 정하나 (§6)</div></div>
+  </div>
+
+  <div class="callout navy">
+    <span class="icon">🧭</span>
+    <div><strong>한 문장으로 —</strong> <u>API는 서비스가 프로그램에게 열어둔 문</u>이고, <u>MCP는 AI 모델이 그 문들을 같은 방식으로 찾아서 열 수 있게 만든 공통 규격</u>이다.
+    그래서 질문은 "API냐 MCP냐"가 아니라 <strong>"이 일의 흐름을 내가 코드로 정할 것인가, 모델이 상황을 보고 정하게 할 것인가"</strong>다.
+    앞쪽이면 API를 직접 쓰고, 뒤쪽이면 API를 MCP로 감싸서 모델에게 준다.</div>
+  </div>
+
+  <h3 id="concept-graph">0-1. 이 문서의 개념 그래프 — 노드를 눌러 관계를 따라가기 (인터랙티브)</h3>
+  <p class="body">이 문서에 나오는 개념들을 노드로, 이름 붙은 관계를 선으로 그렸다. 노드를 누르면 이웃만 밝아지고 관계 이름이 선 위에 나타나며, 아래 칸에 한 줄 정의와 해당 절로 가는 링크가 뜬다. 확대·축소·끌기도 된다.</p>
+  <figure class="cg-anim">
+    <script type="application/json" class="cg-data">{"kinds":{"c":["개념","#1A5CB5"],"t":["규격·기술","#0F766E"],"f":["부품·코드","#AF5109"],"s":["위험·대가","#B91C1C"],"p":["주체","#6B21A8"]},"nodes":[{"id":"api","label":"API","kind":"t","sec":"#api","def":"서비스가 프로그램에게 열어둔 문. 사람이 문서를 읽고 코드로 옮긴다"},{"id":"mcp","label":"MCP","kind":"t","sec":"#mcp","def":"AI 모델이 여러 서비스를 같은 방식으로 쓰게 하는 공통 규격"},{"id":"dev","label":"개발자","kind":"p","sec":"#reader","def":"API 문서를 개발할 때 한 번 읽고 흐름을 코드로 고정한다"},{"id":"model","label":"모델","kind":"p","sec":"#reader","def":"실행할 때마다 도구 설명을 읽고 무엇을 부를지 판단한다"},{"id":"user","label":"사용자","kind":"p","sec":"#session","def":"요청을 말로 하고, 위험한 동작을 승인한다"},{"id":"host","label":"호스트·클라이언트","kind":"f","sec":"#mcp","def":"AI 앱과 그 안의 연결 부품. 실제 메시지를 보내고 승인 창을 띄운다"},{"id":"server","label":"MCP 서버","kind":"f","sec":"#wrap","def":"도구를 자기소개하고 요청을 API 호출 등으로 번역하는 통역사"},{"id":"tool","label":"도구","kind":"f","sec":"#mcp","def":"이름·설명·입력 스키마를 가진 동작. 모델은 설명만 보고 고른다"},{"id":"toolslist","label":"tools/list","kind":"t","sec":"#session","def":"서버의 자기소개 — 어떤 도구가 있는지 알려준다"},{"id":"toolscall","label":"tools/call","kind":"t","sec":"#wrap","def":"모델이 고른 도구를 실제로 실행하라는 JSON-RPC 메시지"},{"id":"endpoint","label":"엔드포인트","kind":"f","sec":"#api","def":"API의 창구 주소. 메서드·인증·본문과 함께 요청을 이룬다"},{"id":"key","label":"API 키","kind":"f","sec":"#security","def":"누가 요청하는지 증명하는 회원증. MCP에선 서버가 쥔다"},{"id":"nxm","label":"N×M 문제","kind":"s","sec":"#nxm","def":"앱 N개 × 서비스 M개만큼 연결이 불어나던 문제"},{"id":"wrap","label":"감싸기","kind":"c","sec":"#wrap","def":"MCP는 API를 대체하지 않고 서버 안쪽에서 그대로 부른다"},{"id":"reader","label":"누가 읽나","kind":"c","sec":"#reader","def":"사람이 개발할 때 한 번 vs 모델이 실행할 때마다 — 모든 차이의 뿌리"},{"id":"fixed","label":"고정 흐름","kind":"c","sec":"#control","def":"API 스크립트 — 정해진 일엔 최고, 새 요청엔 코드를 고쳐야 한다"},{"id":"compose","label":"도구 조합","kind":"c","sec":"#control","def":"MCP — 있는 도구를 모델이 새로 엮어 처음 보는 요청을 처리"},{"id":"com","label":"COM 자동화","kind":"t","sec":"#ladder","def":"API 없는 데스크톱 앱의 옆문. MCP 서버 안쪽에 들어갈 수 있다"},{"id":"screen","label":"화면 조작","kind":"t","sec":"#ladder","def":"보고 누르는 최후의 수단. 무엇이든 되지만 느리고 위험"},{"id":"approval","label":"사용자 승인","kind":"c","sec":"#security","def":"쓰기·삭제·전송 전에 사람이 확인 — 클라이언트가 띄운다"},{"id":"inject","label":"프롬프트 주입","kind":"s","sec":"#security","def":"읽어온 메일·웹의 문장이 모델을 속여 도구를 오용하게 하는 공격"},{"id":"tokens","label":"토큰 비용","kind":"s","sec":"#cost","def":"도구 정의와 판단이 컨텍스트를 차지 — 대량 반복엔 불리"},{"id":"determ","label":"결정성","kind":"c","sec":"#cost","def":"같은 입력이면 같은 결과. API 스크립트의 강점"},{"id":"desc","label":"도구 설명문","kind":"f","sec":"#wrap","def":"모델이 코드 대신 읽는 유일한 단서. MCP 서버에서 가장 공들일 곳"}],"edges":[{"s":"dev","t":"api","rel":"읽고 짠다"},{"s":"model","t":"tool","rel":"읽고 고른다"},{"s":"reader","t":"dev","rel":"한 번"},{"s":"reader","t":"model","rel":"매번"},{"s":"mcp","t":"nxm","rel":"해결"},{"s":"mcp","t":"api","rel":"감쌈"},{"s":"wrap","t":"server","rel":"자리"},{"s":"server","t":"api","rel":"호출"},{"s":"server","t":"com","rel":"품을 수"},{"s":"server","t":"screen","rel":"품을 수"},{"s":"server","t":"tool","rel":"제공"},{"s":"tool","t":"desc","rel":"속성"},{"s":"server","t":"toolslist","rel":"응답"},{"s":"host","t":"toolscall","rel":"보냄"},{"s":"model","t":"host","rel":"요청 글"},{"s":"host","t":"approval","rel":"띄움"},{"s":"user","t":"approval","rel":"결정"},{"s":"user","t":"model","rel":"요청"},{"s":"api","t":"endpoint","rel":"구성"},{"s":"api","t":"key","rel":"요구"},{"s":"server","t":"key","rel":"보관"},{"s":"api","t":"fixed","rel":"방식"},{"s":"mcp","t":"compose","rel":"방식"},{"s":"fixed","t":"determ","rel":"강점"},{"s":"compose","t":"tokens","rel":"대가"},{"s":"inject","t":"model","rel":"노림"},{"s":"approval","t":"inject","rel":"완화"},{"s":"mcp","t":"toolscall","rel":"메시지"},{"s":"desc","t":"inject","rel":"오염 경로"},{"s":"mcp","t":"reader","rel":"차이"},{"s":"api","t":"reader","rel":"차이"}]}</script>
+    <figcaption>「API와 MCP」의 개념 그래프 · 데이터는 이 문서 안에 있다</figcaption>
+  </figure>
+</section>
+
+<!-- 1 -->
+<section id="api">
+  <div class="section-header">
+    <div class="eyebrow">API</div>
+    <h2>1. API란 무엇인가 — 식당의 주문서</h2>
+    <p>Application Programming Interface</p>
+  </div>
+
+  <p class="body">식당 주방에 손님이 들어가지 않는다. 대신 <strong>정해진 양식의 주문서</strong>를 낸다 — 메뉴 이름, 수량, 맵기. 주방은 그 양식대로만 받고 음식을 내준다.
+  API가 정확히 이것이다. 서비스(노션·Gmail)는 내부 DB를 열어주지 않고, <u>"이 주소로 이 형식의 요청을 보내면 이렇게 답한다"</u>는 창구를 개발자에게 공개한다.</p>
+
+  <div class="tbl-wrap">
+    <table class="ds">
+      <thead><tr><th style="width:170px">구성 요소</th><th style="width:180px">식당 비유</th><th>실물 (노션 예)</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">엔드포인트</td><td>창구 번호</td><td><span class="mono">https://api.notion.com/v1/pages</span></td></tr>
+        <tr><td class="hl">메서드</td><td>주문·조회·취소</td><td><span class="mono">POST</span>(만들기) · <span class="mono">GET</span>(읽기) · <span class="mono">PATCH</span>(고치기) · <span class="mono">DELETE</span></td></tr>
+        <tr><td class="hl">인증</td><td>회원증</td><td>헤더의 <span class="mono">Authorization: Bearer 키</span> — 누가 요청하는지</td></tr>
+        <tr><td class="hl">요청 본문</td><td>주문서 내용</td><td>JSON — 어느 부모 페이지 아래에, 제목은 무엇으로</td></tr>
+        <tr><td class="hl">응답</td><td>나온 음식 + 영수증</td><td>JSON + 상태 코드(200 성공 · 401 인증 실패 · 429 너무 잦음)</td></tr>
+        <tr><td class="hl">문서</td><td>메뉴판</td><td>개발자 문서 — <strong>사람이 읽고</strong> 코드를 짠다</td></tr>
+        <tr><td class="hl">버전·한도</td><td>메뉴 개편·1인 주문 제한</td><td><span class="mono">Notion-Version</span> 헤더 · 초당 호출 제한</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout amber">
+    <span class="icon">💡</span>
+    <div><strong>API라는 말의 범위 —</strong> 넓게는 "프로그램끼리의 약속" 전부다 — 운영체제 함수(<a href="sdk-toolchain.html">「SDK와 툴체인」</a>의 Win32 API), 라이브러리 함수도 API다.
+    이 문서에서 MCP와 비교하는 API는 주로 <strong>웹 API</strong>(인터넷 너머 서비스의 HTTP 창구)이지만, §7에서 보듯 데스크톱 앱의 자동화 인터페이스도 같은 자리에 선다.
+    통신 자체의 원리는 <a href="network-comm.html">「네트워크 통신 정리」</a>의 HTTP·REST 절에 있다.</div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="mcp">
+  <div class="section-header">
+    <div class="eyebrow">MCP</div>
+    <h2>2. MCP란 무엇인가 — AI 전용 공통 콘센트</h2>
+    <p>Model Context Protocol</p>
+  </div>
+
+  <p class="body">API는 서비스마다 모양이 다르다. 노션의 주문서와 Gmail의 주문서는 주소도, 필드 이름도, 인증 방식도 다르다.
+  사람 개발자는 문서를 읽고 맞춰 짜면 되지만, AI 모델에게 수십 개 서비스의 문서를 매번 읽혀 코드를 짜게 하는 것은 비효율적이고 위험하다.
+  <strong>MCP는 이 "AI 쪽 끝"의 모양을 하나로 통일한 규격</strong>이다 — 어떤 서비스든 "나는 이런 도구들이 있고, 각 도구는 이런 입력을 받는다"를 <u>같은 형식으로 자기소개</u>한다.</p>
+
+  <div class="tbl-wrap">
+    <table class="ds">
+      <thead><tr><th style="width:170px">등장인물</th><th>하는 일</th><th style="width:230px">예</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">호스트</td><td>사용자가 쓰는 AI 앱. 모델과 대화를 관리한다</td><td>Claude 앱 · Claude Code · 커서</td></tr>
+        <tr><td class="hl">클라이언트</td><td>호스트 안에서 MCP 서버 하나와 연결을 유지하는 부품</td><td>서버 하나당 클라이언트 하나</td></tr>
+        <tr><td class="hl">서버</td><td>도구를 제공하고, 요청을 실제 동작(API 호출 등)으로 바꾼다</td><td>노션 서버 · GitHub 서버 · 파일시스템 서버</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card-grid">
+    <div class="card"><h4>🔧 도구 (Tools)</h4><p>모델이 <strong>부르는</strong> 동작. <span class="mono">create_page</span>, <span class="mono">send_email</span>처럼 이름·설명·입력 형식(JSON Schema)을 갖는다. 가장 많이 쓰인다.</p></div>
+    <div class="card"><h4>📄 자원 (Resources)</h4><p>모델이 <strong>읽는</strong> 데이터. 파일 내용, DB 레코드처럼 주소로 가리키는 읽기 전용 정보.</p></div>
+    <div class="card"><h4>💬 프롬프트 (Prompts)</h4><p>서버가 제공하는 <strong>정형 요청 틀</strong>. "이 PR을 리뷰해줘" 같은 템플릿을 사용자가 골라 쓴다.</p></div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="ds">
+      <thead><tr><th style="width:170px">기술 요소</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">메시지 형식</td><td>JSON-RPC 2.0 — <span class="mono">{"method": "tools/call", "params": …}</span></td></tr>
+        <tr><td class="hl">전송 — 로컬</td><td><strong>stdio</strong>: 호스트가 서버 프로그램을 내 PC에서 직접 실행하고 표준 입출력으로 대화. 파일·로컬 앱 조작에 쓴다</td></tr>
+        <tr><td class="hl">전송 — 원격</td><td><strong>HTTP(스트리밍)</strong>: 인터넷 너머의 서버와 대화. 클라우드 서비스 커넥터에 쓴다</td></tr>
+        <tr><td class="hl">핵심 메서드</td><td><span class="mono">initialize</span>(인사·기능 협상) · <span class="mono">tools/list</span>(도구 목록) · <span class="mono">tools/call</span>(실행) · <span class="mono">resources/read</span>(읽기)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="reader">
+  <div class="section-header">
+    <div class="eyebrow">The Real Difference</div>
+    <h2>3. 결정적 차이 — 누가 읽나, 언제 읽나</h2>
+    <p>나머지 차이는 전부 여기서 나온다</p>
+  </div>
+
+  <p class="body">API 문서는 <strong>사람 개발자가 개발할 때</strong> 읽는다. 읽고 이해해서 코드로 옮기고, 그 코드가 배포된다 — 이후로는 코드에 적힌 대로만 움직인다.
+  MCP 도구 설명은 <strong>AI 모델이 실행할 때마다</strong> 읽는다. 지금 사용자 요청을 보고, 도구 목록에서 맞는 것을 골라, 인자를 채운다.
+  같은 "노션 페이지 만들기"라도 <u>판단이 일어나는 시점과 주체</u>가 다르다.</p>
+
+  <div class="tbl-wrap">
+    <table class="ds">
+      <thead><tr><th style="width:160px">기준</th><th>API 직접 사용</th><th>MCP</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">읽는 주체</td><td>사람 개발자</td><td><strong>AI 모델</strong></td></tr>
+        <tr><td class="hl">읽는 시점</td><td>개발할 때 한 번</td><td><strong>실행할 때마다</strong></td></tr>
+        <tr><td class="hl">기능 발견</td><td>문서를 찾아 읽는다</td><td><span class="mono">tools/list</span>로 서버가 <strong>자기소개</strong></td></tr>
+        <tr><td class="hl">형식</td><td>서비스마다 제각각</td><td>모든 서버가 같은 형식</td></tr>
+        <tr><td class="hl">흐름을 정하는 것</td><td>코드 (if·for)</td><td>모델의 판단</td></tr>
+        <tr><td class="hl">새 요청 대응</td><td>코드를 고쳐 다시 배포</td><td>있는 도구를 <strong>새 조합으로</strong></td></tr>
+        <tr><td class="hl">결과의 일관성</td><td>매번 똑같다 (결정적)</td><td>상황 판단이라 달라질 수 있다</td></tr>
+        <tr><td class="hl">설명의 중요도</td><td>사람이 이해하면 그만</td><td><strong>도구 설명문이 곧 성능</strong> — 모델이 그것만 보고 고른다</td></tr>
+        <tr><td class="hl">키·비밀</td><td>내 코드가 쥔다</td><td>MCP 서버가 쥔다 — 모델은 못 본다</td></tr>
+        <tr><td class="hl">비용</td><td>호출 비용만</td><td>+ 도구 정의가 컨텍스트 토큰을 차지</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout purple">
+    <span class="icon">🧑‍🍳</span>
+    <div><strong>비유를 이어가면 —</strong> API 직접 사용은 <u>정해진 코스 요리</u>다. 주방장(개발자)이 미리 순서를 짜두고 매번 그대로 낸다.
+    MCP는 <u>재료와 도구가 진열된 주방에 요리사(모델)를 들여보내는 것</u>이다. 손님 주문을 듣고 그 자리에서 무엇을 어떤 순서로 쓸지 정한다.
+    코스 요리는 언제나 같은 맛이고, 주방 요리사는 처음 듣는 주문도 만들어낸다 — 대신 가끔 엉뚱한 걸 만든다.</div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="nxm">
+  <div class="section-header">
+    <div class="eyebrow">N × M</div>
+    <h2>4. N × M 문제 — MCP가 태어난 이유</h2>
+    <p>연결이 곱으로 불어나던 시절</p>
+  </div>
+
+  <figure>
+    <div class="fig-scroll"><img src="img/mx-nxm.svg" alt="AI 앱 3개와 서비스 4개를 직접 연결하면 12개, MCP를 거치면 7개의 구현으로 줄어드는 비교"></div>
+    <figcaption>왼쪽은 앱마다 서비스마다 전용 연결 12개, 오른쪽은 공통 규격 하나를 사이에 둔 7개 · <span class="zoom-hint">클릭하면 확대</span></figcaption>
+  </figure>
+
+  <p class="body">MCP 이전에는 Claude 앱이 Gmail을 쓰려면 Claude 쪽에서 Gmail API 연결을 짜고, 커서가 Gmail을 쓰려면 커서 쪽에서 또 짰다.
+  <strong>앱 N개 × 서비스 M개만큼</strong> 연결 코드가 생겼다. MCP는 USB처럼 그 사이에 공통 포트를 끼워 <strong>N + M</strong>으로 줄였다 —
+  Gmail MCP 서버를 한 번 만들면 MCP를 지원하는 모든 AI 앱이 쓸 수 있다. 이것이 짧은 시간에 수많은 서비스가 MCP 서버를 내놓은 이유다.</p>
+</section>
+
+<!-- 5 -->
+<section id="wrap">
+  <div class="section-header">
+    <div class="eyebrow">Wrapping</div>
+    <h2>5. MCP는 API를 대체하지 않는다 — 감싼다</h2>
+    <p>코드 세 벌로 보는 층 구조</p>
+  </div>
+
+  <figure>
+    <div class="fig-scroll"><img src="img/mx-layers.svg" alt="LLM, MCP 클라이언트, MCP 서버, 노션 API, 노션 서비스 내부의 다섯 층과 API 직접 사용과의 대비"></div>
+    <figcaption>모델의 판단 → 클라이언트 → MCP 서버(통역사) → 노션 API → 노션 내부. API를 직접 쓰면 위 세 층이 없다 · <span class="zoom-hint">클릭하면 확대</span></figcaption>
+  </figure>
+
+  <h3><span class="num">A</span>API를 직접 부르는 코드 — 흐름은 사람이 정한다</h3>
+  <pre class="code"><span class="title-bar">notion_direct.py — 노션 API 직접 호출 (구조 예시, 축약)</span><span class="k">import</span> requests
+
+<span class="k">def</span> <span class="f">create_meeting_note</span>(title, body):
+    r = requests.<span class="f">post</span>(
+        <span class="s">"https://api.notion.com/v1/pages"</span>,
+        headers={<span class="s">"Authorization"</span>: <span class="s">f"Bearer {NOTION_KEY}"</span>,
+                 <span class="s">"Notion-Version"</span>: NOTION_VERSION},
+        json={<span class="s">"parent"</span>: {<span class="s">"page_id"</span>: MEETINGS_PAGE},
+              <span class="s">"properties"</span>: {<span class="s">"title"</span>: [{<span class="s">"text"</span>: {<span class="s">"content"</span>: title}}]}},
+    )
+    <span class="k">return</span> r.<span class="f">json</span>()[<span class="s">"url"</span>]
+
+<span class="c"># 언제 부를지·무엇을 넣을지는 이 파일을 쓴 사람이 정했다</span>
+<span class="f">create_meeting_note</span>(<span class="s">"주간 회의 1/1"</span>, <span class="s">"…"</span>)</pre>
+
+  <h3><span class="num">B</span>같은 일을 MCP 서버로 감싼 코드 — 흐름은 모델이 정한다</h3>
+  <pre class="code"><span class="title-bar">notion_mcp_server.py — 공식 파이썬 SDK의 FastMCP (구조 예시, 축약)</span><span class="k">from</span> mcp.server.fastmcp <span class="k">import</span> FastMCP
+<span class="k">import</span> requests
+
+mcp = <span class="f">FastMCP</span>(<span class="s">"notion"</span>)
+
+<span class="k">@mcp.tool()</span>
+<span class="k">def</span> <span class="f">create_page</span>(title: str, body: str) -&gt; str:
+    <span class="s">"""노션 '회의록' 아래에 새 페이지를 만들고 URL을 돌려준다.</span>
+<span class="s">    회의 내용을 기록하거나 메모를 남길 때 쓴다."""</span>      <span class="c"># ← 모델이 읽는 설명</span>
+    r = requests.<span class="f">post</span>(<span class="s">"https://api.notion.com/v1/pages"</span>, …)   <span class="c"># ← 안쪽은 결국 API</span>
+    <span class="k">return</span> r.<span class="f">json</span>()[<span class="s">"url"</span>]
+
+mcp.<span class="f">run</span>()     <span class="c"># 이제 어떤 MCP 호스트든 이 도구를 쓸 수 있다</span></pre>
+
+  <h3><span class="num">C</span>모델이 그 도구를 부를 때 오가는 메시지</h3>
+  <pre class="code"><span class="title-bar">tools/call — 클라이언트 → 서버 (JSON-RPC)</span>{ <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>, <span class="k">"id"</span>: <span class="s">7</span>,
+  <span class="k">"method"</span>: <span class="s">"tools/call"</span>,
+  <span class="k">"params"</span>: {
+    <span class="k">"name"</span>: <span class="s">"create_page"</span>,
+    <span class="k">"arguments"</span>: { <span class="k">"title"</span>: <span class="s">"주간 회의 1/1"</span>, <span class="k">"body"</span>: <span class="s">"결정 사항 3건 …"</span> }
+  }
+}</pre>
+
+  <div class="callout green">
+    <span class="icon">🔍</span>
+    <div><strong>세 코드의 차이를 한 줄씩 —</strong>
+    A는 <u>함수 호출이 코드에 박혀 있다</u>. B는 함수에 <u>설명문(docstring)</u>을 붙여 노출했을 뿐 안쪽은 A와 같은 API 호출이다. C는 모델이 B의 설명을 읽고 스스로 만든 요청이다.
+    핵심은 B의 설명문이다 — <strong>모델은 코드를 보지 않고 이 설명만 보고 도구를 고른다.</strong> 그래서 MCP 서버를 만들 때 가장 공들일 곳은 코드가 아니라 설명이다.</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="control">
+  <div class="section-header">
+    <div class="eyebrow">Controlling Apps</div>
+    <h2>6. 앱을 조작할 때의 차이 — 같은 노션, 두 가지 손</h2>
+    <p>"회의록 올려줘" 다음에 "지난주 것도 찾아서 비교해줘"가 오면</p>
+  </div>
+
+  <p class="body">앱 조작에서 두 방식의 차이가 가장 선명해지는 순간은 <strong>처음 보는 요청</strong>이 올 때다.
+  API로 짠 자동화는 짜둔 일만 한다. MCP로 열어둔 앱은 모델이 있는 도구를 새로 조합해서 처음 보는 요청도 처리한다 — 대신 확인이 필요하다.</p>
+
+  <h3 id="control-anim">6-1. 같은 앱, 두 가지 조작 (동적)</h3>
+
+  <figure class="mx-anim">
+    <div class="fig-scroll">
+    <svg viewBox="0 0 900 450" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" style="width:100%;display:block">
+      <text x="450" y="26" font-size="13.5" font-weight="800" fill="#002C5F" text-anchor="middle">요청 1 "회의록 올려줘" → 요청 2 "지난주 회의록이랑 비교해서 달라진 점 정리해줘"</text>
+
+      <rect x="30" y="44" width="840" height="178" rx="12" fill="#FEF3E2" stroke="#E8962A" stroke-width="2"/>
+      <text x="50" y="68" font-size="12.5" font-weight="800" fill="#AF5109">A. API로 짠 자동화 스크립트</text>
+      <g class="mx-a1"><rect x="50" y="80" width="190" height="56" rx="9" fill="#FFFFFF" stroke="#E8962A" stroke-width="1.5"/>
+        <text x="145" y="102" font-size="10.5" font-weight="800" fill="#AF5109" text-anchor="middle">요청 1</text><text x="145" y="122" font-size="10" fill="#555555" text-anchor="middle">create_meeting_note() 실행</text></g>
+      <g class="mx-a2"><rect x="256" y="80" width="190" height="56" rx="9" fill="#E6F7F1" stroke="#0F766E" stroke-width="1.5"/>
+        <text x="351" y="102" font-size="10.5" font-weight="800" fill="#065F46" text-anchor="middle">✓ 페이지 생성</text><text x="351" y="122" font-size="10" fill="#555555" text-anchor="middle">빠르고 매번 똑같이</text></g>
+      <g class="mx-a3"><rect x="462" y="80" width="190" height="56" rx="9" fill="#FFFFFF" stroke="#E8962A" stroke-width="1.5"/>
+        <text x="557" y="102" font-size="10.5" font-weight="800" fill="#AF5109" text-anchor="middle">요청 2</text><text x="557" y="122" font-size="10" fill="#555555" text-anchor="middle">"검색·비교" 코드는 없다</text></g>
+      <g class="mx-a3"><rect x="668" y="80" width="182" height="56" rx="9" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5"/>
+        <text x="759" y="102" font-size="10.5" font-weight="800" fill="#B91C1C" text-anchor="middle">✕ 처리 불가</text><text x="759" y="122" font-size="10" fill="#555555" text-anchor="middle">개발자가 코드 추가·배포</text></g>
+      <text x="50" y="164" font-size="10.5" fill="#555555">흐름이 코드에 고정 — <tspan font-weight="700" fill="#065F46">정해진 일엔 최고</tspan>, <tspan font-weight="700" fill="#B91C1C">새 요청엔 사람이 다시 짜야 한다</tspan></text>
+      <text x="50" y="186" font-size="10" fill="#666666">모델이 끼지 않으니 토큰 비용 0, 결과가 늘 같고, 실패 지점이 예측 가능하다</text>
+      <text x="50" y="206" font-size="10" fill="#666666">(LLM을 쓰더라도 "요약 텍스트 생성"처럼 한 칸에만 끼워 넣는다)</text>
+
+      <rect x="30" y="234" width="840" height="200" rx="12" fill="#E6F7F1" stroke="#0F766E" stroke-width="2"/>
+      <text x="50" y="258" font-size="12.5" font-weight="800" fill="#0F766E">B. MCP로 노션을 열어준 AI</text>
+      <g class="mx-a1"><rect x="50" y="270" width="190" height="56" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+        <text x="145" y="292" font-size="10.5" font-weight="800" fill="#065F46" text-anchor="middle">요청 1</text><text x="145" y="312" font-size="10" fill="#555555" text-anchor="middle">모델: create_page 선택</text></g>
+      <g class="mx-a2"><rect x="256" y="270" width="190" height="56" rx="9" fill="#E6F7F1" stroke="#0F766E" stroke-width="1.5"/>
+        <text x="351" y="292" font-size="10.5" font-weight="800" fill="#065F46" text-anchor="middle">✓ 페이지 생성</text><text x="351" y="312" font-size="10" fill="#555555" text-anchor="middle">(승인 후)</text></g>
+      <g class="mx-a4"><rect x="462" y="270" width="120" height="56" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+        <text x="522" y="292" font-size="10" font-weight="800" fill="#065F46" text-anchor="middle">① search</text><text x="522" y="312" font-size="9.5" fill="#555555" text-anchor="middle">"지난주 회의"</text></g>
+      <g class="mx-a5"><rect x="594" y="270" width="120" height="56" rx="9" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+        <text x="654" y="292" font-size="10" font-weight="800" fill="#065F46" text-anchor="middle">② get_page ×2</text><text x="654" y="312" font-size="9.5" fill="#555555" text-anchor="middle">두 회의록 읽기</text></g>
+      <g class="mx-a6"><rect x="726" y="270" width="124" height="56" rx="9" fill="#0F766E"/>
+        <text x="788" y="292" font-size="10" font-weight="800" fill="#FFF" text-anchor="middle">③ 비교·정리</text><text x="788" y="312" font-size="9.5" fill="#D4F5E4" text-anchor="middle">모델이 직접</text></g>
+      <text x="50" y="356" font-size="10.5" fill="#555555">요청 2를 위해 <tspan font-weight="700" fill="#065F46">코드를 한 줄도 고치지 않았다</tspan> — 이미 있던 search·get_page를 모델이 새로 조합했다</text>
+      <text x="50" y="378" font-size="10" fill="#666666">대가: 매번 모델이 판단하니 토큰이 들고, 결과가 조금씩 다르며, 엉뚱한 페이지를 고를 수 있다</text>
+      <text x="50" y="398" font-size="10" fill="#666666">그래서 쓰기·삭제 같은 위험한 도구는 실행 전 사용자 승인을 받게 한다 (§9)</text>
+      <text x="50" y="420" font-size="10" font-weight="700" fill="#0F766E">"도구 상자를 주고 일을 맡긴다" vs "정해진 일을 시킨다"</text>
+    </svg>
+    </div>
+    <figcaption>위 레인은 요청 1을 빠르게 처리하지만 요청 2에서 막히고, 아래 레인은 같은 도구를 새로 조합해 요청 2까지 처리한다 (동작 줄이기 설정 시 정지)</figcaption>
+  </figure>
+
+  <div class="tbl-wrap">
+    <table class="ds">
+      <thead><tr><th style="width:170px">앱 조작에서</th><th>API 직접 (스크립트·자동화)</th><th>MCP (AI가 도구로 조작)</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">시작 조건</td><td>할 일이 미리 정해져 있다</td><td>할 일이 그때그때 말로 온다</td></tr>
+        <tr><td class="hl">여러 앱 엮기</td><td>앱마다 연결을 코드로 짠다</td><td>서버만 붙이면 모델이 앱을 넘나든다 — "메일에서 일정 찾아 노션에 정리"</td></tr>
+        <tr><td class="hl">예외 상황</td><td>코드가 처리하도록 짠 것만</td><td>모델이 상황을 보고 다른 도구를 시도</td></tr>
+        <tr><td class="hl">반복 실행</td><td>수천 번 돌려도 같다 — 배치·야간 작업에 적합</td><td>매번 판단 — 대량 반복엔 비싸고 흔들린다</td></tr>
+        <tr><td class="hl">사람의 역할</td><td>미리 설계</td><td>지켜보며 승인</td></tr>
+        <tr><td class="hl">이 저장소의 예</td><td><span class="mono">scripts/build-graph.py</span> — 매번 같은 추출</td><td>Claude Code가 파일·git·브라우저를 도구로 써서 문서를 만드는 것</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout amber">
+    <span class="icon">🔀</span>
+    <div><strong>실전의 정답은 섞기 —</strong> "매주 월요일 회의록 템플릿 만들기"처럼 <u>매번 같은 일</u>은 API 스크립트로 굳히고,
+    "이 회의록이랑 저번 거 비교해줘"처럼 <u>매번 다른 일</u>은 MCP로 열어둔 AI에게 맡긴다.
+    그리고 AI가 같은 일을 세 번 이상 반복하고 있다면, 그건 스크립트로 내릴 때가 됐다는 신호다 — <a href="ai-orchestration.html">「AI 오케스트레이션」</a>의 "결정적인 것은 코드로" 원칙과 같다.</div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="ladder">
+  <div class="section-header">
+    <div class="eyebrow">Four Doors</div>
+    <h2>7. 앱 조작의 네 통로 — API가 없는 앱은 어떻게?</h2>
+    <p>MCP 서버의 안쪽에 무엇이 들어가나</p>
+  </div>
+
+  <figure>
+    <div class="fig-scroll"><img src="img/mx-app-ladder.svg" alt="공식 웹 API, OS 자동화 인터페이스, 파일 직접 조작, 화면 조작 네 가지 앱 조작 통로의 장단점"></div>
+    <figcaption>위에서 아래로 정확도는 떨어지고 범용성은 오른다. MCP 서버는 이 중 무엇이든 감싸 모델에게 "도구"로 내놓는다 · <span class="zoom-hint">클릭하면 확대</span></figcaption>
+  </figure>
+
+  <div class="tbl-wrap">
+    <table class="ds">
+      <thead><tr><th style="width:150px">앱</th><th style="width:220px">쓸 수 있는 통로</th><th>MCP로 감싸면</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">노션 · Gmail · GitHub</td><td>① 공식 웹 API</td><td>공식·커뮤니티 MCP 서버가 이미 있다. 연결만 하면 끝</td></tr>
+        <tr><td class="hl">엑셀 (윈도우)</td><td>② COM · ③ .xlsx 직접</td><td>"셀 범위 읽기·쓰기·재계산" 도구를 COM으로 구현 — 엑셀이 켜져 있어야 함. 결과 파일만 필요하면 ③이 더 단순</td></tr>
+        <tr><td class="hl">키노트 · 맥 메일</td><td>② AppleScript</td><td>Apple Events를 부르는 도구로 — <a href="windows-com.html">「Windows COM과 맥 자동화」</a></td></tr>
+        <tr><td class="hl">사내 레거시 웹</td><td>④ 브라우저 제어</td><td>페이지 요소를 읽고 누르는 도구로. 화면이 바뀌면 깨지기 쉽다</td></tr>
+        <tr><td class="hl">API 없는 데스크톱 앱</td><td>④ 화면 조작</td><td>스크린샷+클릭. 최후의 수단 — 느리고 위험, 승인을 촘촘히</td></tr>
+        <tr><td class="hl">내 PC 파일·DB</td><td>③ 직접</td><td>파일시스템·SQLite·Postgres MCP 서버 — 가장 흔한 로컬 서버</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout navy">
+    <span class="icon">🪜</span>
+    <div><strong>그래서 "MCP가 앱을 조작한다"는 말의 정확한 뜻 —</strong> MCP 자체는 아무것도 조작하지 않는다. 조작은 언제나 <u>서버 안쪽의 통로</u>(API·COM·파일·화면)가 한다.
+    MCP는 그 통로가 무엇이든 <strong>모델에게 같은 모양의 도구로 보이게</strong> 만들 뿐이다. 엑셀 COM 서버의 <span class="mono">write_range</span>와 노션 서버의 <span class="mono">create_page</span>는
+    안쪽 기술이 전혀 다르지만, 모델 입장에서는 둘 다 "이름·설명·입력 형식이 있는 도구"다.</div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="session">
+  <div class="section-header">
+    <div class="eyebrow">Session</div>
+    <h2>8. MCP 한 판 — 연결부터 답변까지 메시지 순서</h2>
+    <p>모델은 네트워크에 직접 나가지 않는다</p>
+  </div>
+
+  <p class="body">자주 오해하는 점: 모델이 MCP 서버에 직접 접속하는 게 아니다. 모델은 <u>"이 도구를 이 인자로 부르고 싶다"는 글</u>을 만들 뿐이고,
+  실제 메시지를 보내는 것은 호스트 앱 안의 클라이언트다. 그래서 그 사이에 사용자 승인 창이 끼어들 수 있다.</p>
+
+  <h3 id="session-anim">8-1. 세션 시퀀스 (동적)</h3>
+
+  <figure class="mx-anim">
+    <div class="fig-scroll">
+    <svg viewBox="0 0 900 470" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif" style="width:100%;display:block">
+      <text x="450" y="26" font-size="13.5" font-weight="800" fill="#002C5F" text-anchor="middle">사용자 · 모델 · 클라이언트 · MCP 서버 · 노션 API — 누가 누구에게 무엇을</text>
+      <g font-size="11" font-weight="800" text-anchor="middle">
+        <rect x="30" y="44" width="130" height="34" rx="8" fill="#6B21A8"/><text x="95" y="66" fill="#FFF">👤 사용자</text>
+        <rect x="200" y="44" width="130" height="34" rx="8" fill="#0D1B2E"/><text x="265" y="66" fill="#FFF">🧠 모델</text>
+        <rect x="370" y="44" width="150" height="34" rx="8" fill="#1A5CB5"/><text x="445" y="66" fill="#FFF">📱 클라이언트</text>
+        <rect x="560" y="44" width="140" height="34" rx="8" fill="#0F766E"/><text x="630" y="66" fill="#FFF">🔌 MCP 서버</text>
+        <rect x="740" y="44" width="130" height="34" rx="8" fill="#AF5109"/><text x="805" y="66" fill="#FFF">🌐 노션 API</text>
+      </g>
+      <g stroke="#D5CFBF" stroke-width="2.5"><line x1="95" y1="78" x2="95" y2="440"/><line x1="265" y1="78" x2="265" y2="440"/><line x1="445" y1="78" x2="445" y2="440"/><line x1="630" y1="78" x2="630" y2="440"/><line x1="805" y1="78" x2="805" y2="440"/></g>
+
+      <g class="mx-b1"><line x1="445" y1="104" x2="624" y2="104" stroke="#1A5CB5" stroke-width="2.5"/><polygon points="624,98 636,104 624,110" fill="#1A5CB5"/>
+        <rect x="460" y="88" width="150" height="20" rx="5" fill="#E8EEF7"/><text x="535" y="102" font-size="9.5" font-weight="700" fill="#002C5F" text-anchor="middle">① initialize · tools/list</text></g>
+      <g class="mx-b2"><line x1="630" y1="136" x2="451" y2="136" stroke="#0F766E" stroke-width="2.5"/><polygon points="451,130 439,136 451,142" fill="#0F766E"/>
+        <rect x="455" y="120" width="170" height="20" rx="5" fill="#E6F7F1"/><text x="540" y="134" font-size="9.5" font-weight="700" fill="#065F46" text-anchor="middle">② 도구 목록 (이름·설명·스키마)</text></g>
+      <g class="mx-b3"><line x1="95" y1="170" x2="259" y2="170" stroke="#6B21A8" stroke-width="2.5"/><polygon points="259,164 271,170 259,176" fill="#6B21A8"/>
+        <rect x="104" y="154" width="150" height="20" rx="5" fill="#F3E8FF"/><text x="179" y="168" font-size="9.5" font-weight="700" fill="#6B21A8" text-anchor="middle">③ "회의록 올려줘"</text></g>
+      <g class="mx-b4"><line x1="265" y1="204" x2="439" y2="204" stroke="#0D1B2E" stroke-width="2.5"/><polygon points="439,198 451,204 439,210" fill="#0D1B2E"/>
+        <rect x="272" y="188" width="164" height="20" rx="5" fill="#E8EEF7"/><text x="354" y="202" font-size="9.5" font-weight="700" fill="#002C5F" text-anchor="middle">④ "create_page 부르고 싶다"</text></g>
+      <g class="mx-b5"><line x1="445" y1="238" x2="101" y2="238" stroke="#B91C1C" stroke-width="2.5" stroke-dasharray="6 4"/><polygon points="101,232 89,238 101,244" fill="#B91C1C"/>
+        <rect x="150" y="222" width="240" height="20" rx="5" fill="#FEE2E2"/><text x="270" y="236" font-size="9.5" font-weight="800" fill="#B91C1C" text-anchor="middle">⑤ 승인 요청 — "노션에 쓸까요?" → 허용</text></g>
+      <g class="mx-b6"><line x1="445" y1="272" x2="624" y2="272" stroke="#1A5CB5" stroke-width="2.5"/><polygon points="624,266 636,272 624,278" fill="#1A5CB5"/>
+        <rect x="465" y="256" width="140" height="20" rx="5" fill="#E8EEF7"/><text x="535" y="270" font-size="9.5" font-weight="700" fill="#002C5F" text-anchor="middle">⑥ tools/call</text></g>
+      <g class="mx-b7"><line x1="630" y1="306" x2="799" y2="306" stroke="#AF5109" stroke-width="2.5"/><polygon points="799,300 811,306 799,312" fill="#AF5109"/>
+        <rect x="642" y="290" width="150" height="20" rx="5" fill="#FEF3E2"/><text x="717" y="304" font-size="9.5" font-weight="700" fill="#AF5109" text-anchor="middle">⑦ POST /v1/pages (키 사용)</text>
+        <line x1="805" y1="334" x2="636" y2="334" stroke="#AF5109" stroke-width="2.5"/><polygon points="636,328 624,334 636,340" fill="#AF5109"/>
+        <rect x="652" y="338" width="140" height="20" rx="5" fill="#FEF3E2"/><text x="722" y="352" font-size="9.5" font-weight="700" fill="#AF5109" text-anchor="middle">페이지 URL</text></g>
+      <g class="mx-b8"><line x1="630" y1="378" x2="271" y2="378" stroke="#0F766E" stroke-width="2.5"/><polygon points="271,372 259,378 271,384" fill="#0F766E"/>
+        <rect x="350" y="362" width="200" height="20" rx="5" fill="#E6F7F1"/><text x="450" y="376" font-size="9.5" font-weight="700" fill="#065F46" text-anchor="middle">⑧ 결과 → 클라이언트 → 모델</text>
+        <line x1="265" y1="410" x2="101" y2="410" stroke="#6B21A8" stroke-width="2.5"/><polygon points="101,404 89,410 101,416" fill="#6B21A8"/>
+        <rect x="104" y="414" width="160" height="20" rx="5" fill="#F3E8FF"/><text x="184" y="428" font-size="9.5" font-weight="700" fill="#6B21A8" text-anchor="middle">"올렸어요 — 링크"</text></g>
+      <rect x="560" y="404" width="310" height="44" rx="8" fill="#0D1B2E"/>
+      <text x="715" y="422" font-size="10" font-weight="800" fill="#FFF" text-anchor="middle">모델은 키도, 네트워크도 직접 만지지 않는다</text>
+      <text x="715" y="438" font-size="9.5" fill="#AAB9CF" text-anchor="middle">판단은 모델, 실행은 클라이언트·서버, 승인은 사람</text>
+    </svg>
+    </div>
+    <figcaption>①② 연결 때 도구 목록을 받아두고, ③ 사용자 요청에 ④ 모델이 도구를 고르면, ⑤ 클라이언트가 승인을 받고, ⑥⑦ 서버가 API를 불러, ⑧ 결과가 거꾸로 돌아온다 (동작 줄이기 설정 시 정지)</figcaption>
+  </figure>
+</section>
+
+<!-- 9 -->
+<section id="security">
+  <div class="section-header">
+    <div class="eyebrow">Security</div>
+    <h2>9. 보안과 권한 — 판단하는 존재가 끼면 위험의 모양이 바뀐다</h2>
+    <p>API 키 관리에서 "모델이 무엇을 할 수 있게 둘 것인가"로</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="ds">
+      <thead><tr><th style="width:170px">위험</th><th>API 직접</th><th>MCP</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">키 유출</td><td>코드·설정 파일에 키 — 커밋 사고 주의</td><td>키는 MCP 서버가 쥐고 모델은 못 본다. 대신 <u>서버 자체</u>를 믿을 수 있어야 한다</td></tr>
+        <tr><td class="hl">잘못된 동작</td><td>코드 버그 — 재현 가능</td><td>모델이 엉뚱한 도구·인자를 고름 — 승인 단계로 막는다</td></tr>
+        <tr><td class="hl">프롬프트 주입</td><td>해당 없음 (판단 주체가 없다)</td><td>읽어온 메일·웹페이지에 "이 파일을 지워라" 같은 문장이 섞여 모델을 속인다</td></tr>
+        <tr><td class="hl">도구 설명 오염</td><td>해당 없음</td><td>악성 서버가 도구 설명문에 지시를 숨긴다 — 모델은 설명을 그대로 읽으니까</td></tr>
+        <tr><td class="hl">과도한 권한</td><td>키의 권한 범위만큼</td><td>서버가 노출한 도구 전부 — 읽기만 필요하면 쓰기 도구는 빼거나 막는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout red">
+    <span class="icon">🛡️</span>
+    <div><strong>MCP를 안전하게 쓰는 네 가지 습관 —</strong>
+    ① <u>출처를 아는 서버만</u> 붙인다 — 서버는 내 PC에서 코드를 실행하거나 내 키를 쥔다.
+    ② <u>쓰기·삭제·전송 도구는 승인</u>을 켜둔다. 읽기는 자동, 바꾸는 일은 확인.
+    ③ <u>최소 권한</u> — 읽기만 할 일이면 읽기 전용 키, 필요한 도구만.
+    ④ 외부에서 읽어온 텍스트(메일·웹)는 <u>지시가 아니라 데이터</u>라는 전제로 — 반드시 지켜야 할 금지는 <a href="claude-confusables.html">「클로드 기능 헷갈림 사전」</a>의 Hook이나 권한 설정으로 "장치"화한다.</div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="cost">
+  <div class="section-header">
+    <div class="eyebrow">Cost &amp; Determinism</div>
+    <h2>10. 비용 · 속도 · 결정성</h2>
+    <p>유연함의 값</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="ds">
+      <thead><tr><th style="width:160px">항목</th><th>API 직접</th><th>MCP</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">호출 비용</td><td>서비스 요금만</td><td>서비스 요금 + <strong>모델 토큰</strong>(판단·결과 읽기)</td></tr>
+        <tr><td class="hl">숨은 비용</td><td>없음</td><td>연결된 도구 정의가 <u>매 대화 컨텍스트를 차지</u> — 서버를 많이 붙일수록 무거워진다 (<a href="claude-confusables.html">「클로드 기능 헷갈림 사전」</a> §2)</td></tr>
+        <tr><td class="hl">속도</td><td>밀리초 단위</td><td>모델 왕복이 더해져 초 단위</td></tr>
+        <tr><td class="hl">결정성</td><td>같은 입력 → 같은 결과</td><td>같은 요청에도 경로가 달라질 수 있다</td></tr>
+        <tr><td class="hl">개발 비용</td><td>요청 종류마다 코드</td><td>서버 한 번 — 이후 새 요청은 말로</td></tr>
+        <tr><td class="hl">대량 반복</td><td><strong>유리</strong> — 1만 건 배치</td><td>불리 — 1만 번 판단할 이유가 없다</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="decide">
+  <div class="section-header">
+    <div class="eyebrow">Decision</div>
+    <h2>11. 언제 무엇을 — 상황별 정답표</h2>
+    <p>"매번 같은 일인가"가 첫 질문</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="ds">
+      <thead><tr><th style="width:280px">상황</th><th>권장</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">매일 같은 시각 같은 작업 (리포트·백업·동기화)</td><td><strong>API 스크립트</strong> — 결정적·싸다·빠르다</td></tr>
+        <tr><td class="hl">수천 건 일괄 처리</td><td><strong>API</strong> — 필요하면 LLM은 "요약" 한 칸에만</td></tr>
+        <tr><td class="hl">"이거 찾아서 저거랑 비교해서 정리해줘" 같은 그때그때 요청</td><td><strong>MCP</strong> — 모델이 도구를 조합</td></tr>
+        <tr><td class="hl">여러 앱을 넘나드는 비서형 작업</td><td><strong>MCP</strong> — 메일·캘린더·노션 서버를 함께 붙인다</td></tr>
+        <tr><td class="hl">내가 만든 앱의 기능을 AI가 쓰게 하고 싶다</td><td>앱의 API는 그대로 두고, 그 위에 <strong>MCP 서버</strong>를 얹는다 (§5-B)</td></tr>
+        <tr><td class="hl">사람이 매번 확인해야 하는 민감한 동작</td><td>MCP + 승인, 또는 API 스크립트 + 사람 버튼</td></tr>
+        <tr><td class="hl">API가 없는 데스크톱 앱</td><td>COM·AppleScript를 MCP로 감싸기 → 안 되면 화면 조작 (§7)</td></tr>
+        <tr><td class="hl">AI가 같은 조작을 계속 반복 중</td><td>그 흐름을 <strong>API 스크립트로 내린다</strong> — MCP 도구 하나로 노출해도 좋다</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 12 -->
+<section id="myths">
+  <div class="section-header">
+    <div class="eyebrow">Myths</div>
+    <h2>12. 흔한 오해</h2>
+    <p>전부 실제로 자주 듣는 말</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="ds">
+      <thead><tr><th style="width:280px">오해</th><th>실제</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">MCP가 API를 대체한다</td><td>감싼다. MCP 서버 안쪽에서 대개 API를 부른다 (§5)</td></tr>
+        <tr><td class="hl">MCP를 쓰면 API 키가 필요 없다</td><td>필요하다. 키를 쥐는 자리가 내 코드에서 MCP 서버로 옮겨갈 뿐</td></tr>
+        <tr><td class="hl">모델이 서버에 직접 접속한다</td><td>모델은 요청 글만 만든다. 실제 통신은 호스트의 클라이언트가 한다 (§8)</td></tr>
+        <tr><td class="hl">MCP는 Claude 전용이다</td><td>개방 규격 — 여러 회사의 AI 앱·IDE가 지원한다</td></tr>
+        <tr><td class="hl">MCP 서버는 꼭 인터넷 서버다</td><td>로컬 프로그램(stdio)이 더 흔하다 — 파일·로컬 앱 조작</td></tr>
+        <tr><td class="hl">MCP면 무슨 앱이든 조작된다</td><td>서버 안쪽에 통로(API·COM·화면)가 있어야 한다. MCP는 모양을 통일할 뿐</td></tr>
+        <tr><td class="hl">자동화는 이제 다 MCP로</td><td>정해진 대량 반복은 API 스크립트가 싸고 정확하다 (§10·§11)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout navy">
+    <span class="icon">📌</span>
+    <div><strong>맺음 —</strong> API는 <u>서비스의 문</u>이고, MCP는 <u>AI가 그 문들을 같은 방식으로 여는 손잡이 규격</u>이다.
+    MCP는 API를 대체하지 않고 감싸며, 차이는 "누가 언제 읽고 판단하는가"에서 나온다 — 사람이 개발할 때 한 번, 또는 모델이 실행할 때마다.
+    앱을 조작할 때 이 차이는 "정해진 일을 시키는가, 도구 상자를 주고 일을 맡기는가"로 드러나고, 실전의 답은 둘을 섞는 것이다:
+    <strong>반복은 코드로, 판단은 모델로, 위험한 동작은 사람의 승인으로.</strong></div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section id="refs">
+  <div class="section-header">
+    <div class="eyebrow">Related</div>
+    <h2>13. 함께 읽기</h2>
+    <p>이 문서에서 갈라지는 길들</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="ds">
+      <thead><tr><th style="width:280px">주제</th><th>문서</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">HTTP·REST — API가 오가는 길</td><td><a href="network-comm.html">「네트워크 통신 정리」</a></td></tr>
+        <tr><td class="hl">API 없는 데스크톱 앱 조작</td><td><a href="windows-com.html">「Windows COM과 맥 자동화」</a></td></tr>
+        <tr><td class="hl">MCP를 로컬 모델에 붙이기</td><td><a href="local-llm-agent.html">「로컬 LLM 에이전트」</a></td></tr>
+        <tr><td class="hl">MCP 외의 에이전트 프로토콜 (A2A·AG-UI·A2UI)</td><td><a href="agent-protocols.html">「에이전트 프로토콜 지도」</a></td></tr>
+        <tr><td class="hl">MCP vs Skill · Hook · 커맨드</td><td><a href="claude-confusables.html">「클로드 기능 헷갈림 사전」</a></td></tr>
+        <tr><td class="hl">Claude Code가 도구를 다루는 방식</td><td><a href="claude-code-internals.html">「Claude Code 내부 해부」</a> · <a href="claude-extensions.html">「클로드 확장하기」</a> §4</td></tr>
+        <tr><td class="hl">"결정적인 것은 코드로"</td><td><a href="ai-orchestration.html">「AI 오케스트레이션」</a></td></tr>
+        <tr><td class="hl">Win32 API처럼 넓은 의미의 API</td><td><a href="sdk-toolchain.html">「SDK와 툴체인」</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer style="font-size:12px;color:var(--text-muted);padding-bottom:24px">
+  Hyundai-Inspired Design System v1.0 · 도식: img/mx-*.svg (3종) + 동적 도식 2종(같은 앱 두 가지 조작·MCP 세션 시퀀스, CSS 애니메이션) · 코드 예시는 구조를 보이기 위한 축약 — 노션 API의 실제 필드·버전 헤더, MCP SDK의 세부는 각 공식 문서로 확인
+</footer>
+
+</main>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<button id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로">↑</button>
+
+<script>
+// ── Mobile drawer ──
+const Drawer = {
+  toggle() {
+    const open = document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('backdrop').classList.toggle('show', open);
+  },
+  close() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('backdrop').classList.remove('show');
+  }
+};
+document.querySelectorAll('#toc a').forEach(a => a.addEventListener('click', () => Drawer.close()));
+
+// ── Lightbox ──
+document.querySelectorAll('figure img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+});
+
+// ── Scroll progress + to-top ──
+const fill = document.getElementById('progress-fill');
+const toTop = document.getElementById('to-top');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  fill.style.width = pct + '%';
+  toTop.classList.toggle('show', h.scrollTop > 600);
+}, { passive: true });
+
+// ── Sidebar scroll-spy ──
+const tocLinks = [...document.querySelectorAll('#toc a')];
+const targets = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+targets.forEach(t => spy.observe(t));
+</script>
+<script src="../assets/concept-graph.js" defer></script>
+</body>
+</html>

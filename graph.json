@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30",
+ "generated": "2027-01-01",
  "note": "scripts/build-graph.py가 생성. nodes는 docs.json 참조, edges는 자동 추출, curated는 손으로 유지.",
  "nodes": [
   {
@@ -235,6 +235,14 @@
    "desc": "MCP·A2A·AG-UI·MCP Apps를 '누구와 누구 사이'로 정리하고, 화면을 설계도로 보내는 A2UI 1.0을 메시지 단위까지 해부한다"
   },
   {
+   "id": "api-vs-mcp",
+   "title": "API와 MCP",
+   "group": "AI · LLM",
+   "icon": "🔌",
+   "file": "docs/api-vs-mcp.html",
+   "desc": "서비스의 문(API)과 AI가 그 문들을 같은 방식으로 여는 손잡이(MCP) — 누가 읽나, 감싸는 구조, 앱을 조작할 때의 차이"
+  },
+  {
    "id": "claude-code-internals",
    "title": "Claude Code 내부 해부",
    "group": "AI · LLM",
@@ -319,6 +327,18 @@
    "target": "ai-orchestration",
    "type": "mention",
    "weight": 2
+  },
+  {
+   "source": "agent-protocols",
+   "target": "api-vs-mcp",
+   "type": "link",
+   "weight": 1
+  },
+  {
+   "source": "agent-protocols",
+   "target": "api-vs-mcp",
+   "type": "mention",
+   "weight": 1
   },
   {
    "source": "agent-protocols",
@@ -509,6 +529,114 @@
   {
    "source": "ai-orchestration",
    "target": "resident-agents",
+   "type": "mention",
+   "weight": 2
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "agent-protocols",
+   "type": "link",
+   "weight": 1
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "agent-protocols",
+   "type": "mention",
+   "weight": 1
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "ai-orchestration",
+   "type": "link",
+   "weight": 2
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "ai-orchestration",
+   "type": "mention",
+   "weight": 2
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "claude-code-internals",
+   "type": "link",
+   "weight": 1
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "claude-code-internals",
+   "type": "mention",
+   "weight": 1
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "claude-confusables",
+   "type": "link",
+   "weight": 3
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "claude-confusables",
+   "type": "mention",
+   "weight": 3
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "claude-extensions",
+   "type": "link",
+   "weight": 1
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "claude-extensions",
+   "type": "mention",
+   "weight": 1
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "local-llm-agent",
+   "type": "link",
+   "weight": 1
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "local-llm-agent",
+   "type": "mention",
+   "weight": 1
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "network-comm",
+   "type": "link",
+   "weight": 2
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "network-comm",
+   "type": "mention",
+   "weight": 2
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "sdk-toolchain",
+   "type": "link",
+   "weight": 2
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "sdk-toolchain",
+   "type": "mention",
+   "weight": 2
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "windows-com",
+   "type": "link",
+   "weight": 2
+  },
+  {
+   "source": "api-vs-mcp",
+   "target": "windows-com",
    "type": "mention",
    "weight": 2
   },
@@ -757,6 +885,18 @@
    "target": "ai-orchestration",
    "type": "mention",
    "weight": 2
+  },
+  {
+   "source": "claude-confusables",
+   "target": "api-vs-mcp",
+   "type": "link",
+   "weight": 1
+  },
+  {
+   "source": "claude-confusables",
+   "target": "api-vs-mcp",
+   "type": "mention",
+   "weight": 1
   },
   {
    "source": "claude-confusables",
@@ -1909,6 +2049,18 @@
    "target": "saas-anatomy",
    "type": "mention",
    "weight": 3
+  },
+  {
+   "source": "windows-com",
+   "target": "api-vs-mcp",
+   "type": "link",
+   "weight": 1
+  },
+  {
+   "source": "windows-com",
+   "target": "api-vs-mcp",
+   "type": "mention",
+   "weight": 1
   },
   {
    "source": "windows-com",

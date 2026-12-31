@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif">
+  <defs><marker id="mxl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#003F8A"/></marker></defs>
+  <rect width="900" height="680" fill="#FAF7F2"/>
+  <text x="450" y="34" font-size="20" font-weight="800" fill="#002C5F" text-anchor="middle">MCP는 API를 대체하지 않는다 — 감싼다</text>
+  <text x="450" y="58" font-size="13" fill="#666666" text-anchor="middle">"노션에 페이지 만들어줘"가 실제로 통과하는 다섯 층</text>
+
+  <!-- 층 -->
+  <rect x="40" y="82" width="520" height="80" rx="12" fill="#F3E8FF" stroke="#6B21A8" stroke-width="2"/>
+  <text x="62" y="110" font-size="13.5" font-weight="800" fill="#6B21A8">① LLM (모델)</text>
+  <text x="62" y="132" font-size="10.5" fill="#555555">도구 목록을 읽고 "create_page를 이 인자로 부르자"고 <tspan font-weight="700">판단</tspan>한다</text>
+  <text x="62" y="150" font-size="10" fill="#666666">스스로 네트워크에 나가지 못한다 — 말(JSON)만 만든다</text>
+  <line x1="300" y1="162" x2="300" y2="186" stroke="#003F8A" stroke-width="2.5" marker-end="url(#mxl)"/>
+
+  <rect x="40" y="190" width="520" height="80" rx="12" fill="#E8EEF7" stroke="#1A5CB5" stroke-width="2"/>
+  <text x="62" y="218" font-size="13.5" font-weight="800" fill="#002C5F">② MCP 클라이언트 (호스트 앱 안)</text>
+  <text x="62" y="240" font-size="10.5" fill="#555555">Claude 앱·커서 등. 모델의 판단을 <tspan font-weight="700">tools/call</tspan> 메시지로 바꿔 서버에 보낸다</text>
+  <text x="62" y="258" font-size="10" fill="#666666">사용자 승인 창을 띄우는 곳도 여기</text>
+  <line x1="300" y1="270" x2="300" y2="294" stroke="#003F8A" stroke-width="2.5" marker-end="url(#mxl)"/>
+  <text x="318" y="288" font-size="10" font-weight="700" fill="#0F766E">MCP (JSON-RPC 2.0)</text>
+
+  <rect x="40" y="298" width="520" height="100" rx="12" fill="#E6F7F1" stroke="#0F766E" stroke-width="3"/>
+  <text x="62" y="326" font-size="13.5" font-weight="800" fill="#0F766E">③ MCP 서버 (노션 커넥터)</text>
+  <text x="62" y="348" font-size="10.5" fill="#555555">"나는 create_page·search 도구가 있다"고 자기소개하고,</text>
+  <text x="62" y="366" font-size="10.5" fill="#555555">요청이 오면 <tspan font-weight="700">노션 API 호출로 번역</tspan>한다 — 통역사</text>
+  <text x="62" y="386" font-size="10" fill="#666666">API 키를 쥐고 있는 곳. 모델은 키를 보지 못한다</text>
+  <line x1="300" y1="398" x2="300" y2="422" stroke="#003F8A" stroke-width="2.5" marker-end="url(#mxl)"/>
+  <text x="318" y="416" font-size="10" font-weight="700" fill="#B45309">노션 API (HTTPS · REST)</text>
+
+  <rect x="40" y="426" width="520" height="80" rx="12" fill="#FEF3E2" stroke="#E8962A" stroke-width="2"/>
+  <text x="62" y="454" font-size="13.5" font-weight="800" fill="#AF5109">④ 노션 API</text>
+  <text x="62" y="476" font-size="10.5" fill="#555555">POST /v1/pages — 노션이 개발자에게 열어둔 공식 창구</text>
+  <text x="62" y="494" font-size="10" fill="#666666">MCP가 없던 시절부터 있었고, 지금도 그대로다</text>
+  <line x1="300" y1="506" x2="300" y2="530" stroke="#003F8A" stroke-width="2.5" marker-end="url(#mxl)"/>
+
+  <rect x="40" y="534" width="520" height="64" rx="12" fill="#0D1B2E"/>
+  <text x="62" y="562" font-size="13.5" font-weight="800" fill="#FFF">⑤ 노션 서비스 내부</text>
+  <text x="62" y="584" font-size="10.5" fill="#AAB9CF">DB·권한·페이지 저장 — 바깥에서는 볼 수 없는 영역</text>
+
+  <!-- 오른쪽 설명 -->
+  <rect x="590" y="82" width="270" height="516" rx="14" fill="#FFFFFF" stroke="#B5AFA5" stroke-width="1.5"/>
+  <text x="725" y="110" font-size="13" font-weight="800" fill="#002C5F" text-anchor="middle">"API로 할까 MCP로 할까"의 정체</text>
+  <text x="608" y="142" font-size="11" font-weight="800" fill="#AF5109">API를 직접 쓴다 =</text>
+  <text x="608" y="162" font-size="10.5" fill="#555555">④에 내가 짠 코드가 바로 붙는다</text>
+  <text x="608" y="180" font-size="10.5" fill="#555555">①②③이 없다 — 흐름을 사람이 정함</text>
+  <text x="608" y="214" font-size="11" font-weight="800" fill="#0F766E">MCP를 쓴다 =</text>
+  <text x="608" y="234" font-size="10.5" fill="#555555">①이 판단하고 ②③이 통역해서</text>
+  <text x="608" y="252" font-size="10.5" fill="#555555">결국 ④를 부른다</text>
+  <line x1="608" y1="274" x2="842" y2="274" stroke="#D5CFBF" stroke-width="1.5"/>
+  <text x="608" y="300" font-size="11" font-weight="800" fill="#002C5F">그래서 둘은 경쟁이 아니라</text>
+  <text x="608" y="320" font-size="11" font-weight="800" fill="#002C5F">층이 다르다</text>
+  <text x="608" y="348" font-size="10.5" fill="#555555">API = 서비스의 문</text>
+  <text x="608" y="368" font-size="10.5" fill="#555555">MCP = AI가 그 문들을 같은</text>
+  <text x="608" y="386" font-size="10.5" fill="#555555">방식으로 여는 손잡이 규격</text>
+  <line x1="608" y1="408" x2="842" y2="408" stroke="#D5CFBF" stroke-width="1.5"/>
+  <text x="608" y="434" font-size="11" font-weight="800" fill="#B91C1C">API가 없는 앱은?</text>
+  <text x="608" y="456" font-size="10.5" fill="#555555">③의 MCP 서버가 API 대신</text>
+  <text x="608" y="474" font-size="10.5" fill="#555555">COM·AppleScript·화면 조작으로</text>
+  <text x="608" y="492" font-size="10.5" fill="#555555">④를 채운다 (§7)</text>
+  <text x="608" y="526" font-size="10" fill="#666666">MCP 서버는 "무엇이든" 감쌀 수 있다 —</text>
+  <text x="608" y="544" font-size="10" fill="#666666">API, 로컬 파일, DB, 셸 명령, 다른 앱</text>
+  <text x="608" y="574" font-size="10" font-weight="700" fill="#0F766E">모델 쪽에서 보면 전부 똑같은 "도구"</text>
+
+  <rect x="40" y="616" width="820" height="50" rx="12" fill="#0D1B2E"/>
+  <text x="450" y="638" font-size="12" font-weight="800" fill="#FFF" text-anchor="middle">비유: API는 각 나라의 언어, MCP는 AI 전용 통역 규약 — 통역사(MCP 서버)가 나라마다 한 명씩 있다</text>
+  <text x="450" y="656" font-size="10.5" fill="#AAB9CF" text-anchor="middle">모델은 통역 규약 하나만 알면 어느 나라와도 대화한다</text>
+</svg>
